@@ -83,14 +83,14 @@
                             </li> --}}
                             <li class="nav-item fotter-link mb-2">
                                 <a href="{{ route('frontend.abroad') }}" class="nav-link p-0">
-                                    Study Destination
+                                   Our Rooms
                                 </a>
                             </li>
-                            <li class="nav-item fotter-link mb-2">
+                            {{-- <li class="nav-item fotter-link mb-2">
                                 <a href="{{ route('frontend.course') }}" class="nav-link p-0">
                                     Our Courses
                                 </a>
-                            </li>
+                            </li> --}}
                             <li class="nav-item fotter-link mb-2">
                                 <a href="{{ route('frontend.service') }}" class="nav-link p-0">
                                     Our Services

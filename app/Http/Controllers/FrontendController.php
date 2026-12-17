@@ -79,8 +79,9 @@ class FrontendController extends Controller
         $our_mission = Page::where('status', 1)->where('slug', 'our-mission')->first();
         $why_us = Page::where('status', 1)->where('slug', 'why-choose-us')->first();
         $teams = Team::where('status', 1)->oldest("order")->get();
+        $whychoose = WhyChooseUs::where('status', 1)->oldest("order")->get();
         $objectives = Page::where('status', 1)->where('slug', 'objectives')->first();
-        return view('frontend.about.index', compact('about_us','why_choose_us','objectives','our_vision','our_mission', 'why_us', 'teams'));
+        return view('frontend.about.index', compact('about_us','why_choose_us','whychoose','objectives','our_vision','our_mission', 'why_us', 'teams'));
     }
     public function service()
     {

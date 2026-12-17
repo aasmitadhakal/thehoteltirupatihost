@@ -68,7 +68,7 @@
                 <div class="about-story-image">
 
                     <img
-                        src="{{ asset('frontend/assets/image/temple.jpeg') }}"
+                        src="{{ asset($about_us->image_1) }}" alt="{{ $about_us->title ?? 'About Us' }}"
                         alt="The Hotel Tirupati"
                     >
 
@@ -106,25 +106,7 @@
                         <span>Heart</span>
                     </h2>
 
-                    <p>
-                        The Hotel Tirupati was built with a simple vision:
-                        to create a welcoming place where every guest feels
-                        comfortable, cared for and at home.
-                    </p>
-
-                    <p>
-                        From peaceful rooms and delicious meals to friendly
-                        service, every detail is thoughtfully prepared to
-                        make your stay enjoyable. We believe that true
-                        hospitality is not only about providing a room,
-                        but about creating an experience worth remembering.
-                    </p>
-
-                    <p>
-                        Today, we continue to welcome travelers, families
-                        and guests from near and far with the same warmth,
-                        honesty and dedication.
-                    </p>
+                   <p> {!! $about_us->description !!}</p>
 
 
                     <div class="story-highlights">
@@ -201,93 +183,26 @@
 
         <div class="row g-4 mt-4">
 
-            <!-- Card 1 -->
-
-            <div class="col-lg-3 col-md-6">
-
-                <div class="why-about-card">
-
-                    <div class="why-about-icon">
-                        <i class="ri-hotel-bed-line"></i>
+            @foreach ($whychoose as $item)
+        
+                <div class="col-lg-3 col-md-6">
+        
+                    <div class="why-about-card">
+        
+                        <div class="why-about-icon">
+                            <img src="{{ asset($item->image) }}" alt="{{ $item->title }}">
+                        </div>
+        
+                        <h4>{{ $item->title }}</h4>
+        
+                        <p>{!! $item->description !!}</p>
+        
                     </div>
-
-                    <h4>Comfortable Rooms</h4>
-
-                    <p>
-                        Clean, cozy and thoughtfully designed rooms
-                        for a relaxing stay.
-                    </p>
-
+        
                 </div>
-
-            </div>
-
-
-            <!-- Card 2 -->
-
-            <div class="col-lg-3 col-md-6">
-
-                <div class="why-about-card">
-
-                    <div class="why-about-icon">
-                        <i class="ri-restaurant-2-line"></i>
-                    </div>
-
-                    <h4>Delicious Food</h4>
-
-                    <p>
-                        Enjoy fresh local and international dishes
-                        prepared with care.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- Card 3 -->
-
-            <div class="col-lg-3 col-md-6">
-
-                <div class="why-about-card">
-
-                    <div class="why-about-icon">
-                        <i class="ri-map-pin-line"></i>
-                    </div>
-
-                    <h4>Great Location</h4>
-
-                    <p>
-                        Conveniently located so you can explore
-                        the attractions around us.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- Card 4 -->
-
-            <div class="col-lg-3 col-md-6">
-
-                <div class="why-about-card">
-
-                    <div class="why-about-icon">
-                        <i class="ri-customer-service-2-line"></i>
-                    </div>
-
-                    <h4>Friendly Service</h4>
-
-                    <p>
-                        Our team is always ready to make your stay
-                        comfortable and memorable.
-                    </p>
-
-                </div>
-
-            </div>
-
+        
+            @endforeach
+        
         </div>
 
     </div>
