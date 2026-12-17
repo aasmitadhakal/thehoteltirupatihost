@@ -17,7 +17,22 @@
      SERVICE PAGE HERO
 ========================================= -->
 
-<section class="service-page-hero">
+
+<section class="about-page-hero"
+    style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
 
     <div class="container">
 
@@ -69,7 +84,7 @@
                 <div class="service-intro-image">
 
                     <img
-                        src="{{ asset('frontend/assets/image/temple.jpeg') }}"
+                        src="{{ asset($what_we_offer->image_1) }}"
                         alt="Hotel Tirupati Services"
                     >
 
@@ -97,7 +112,7 @@
 
                         <span></span>
 
-                        <p>What We Offer</p>
+                        <p>{{$what_we_offer->title}}</p>
 
                     </div>
 
@@ -106,18 +121,7 @@
                         <span>For A Comfortable Stay</span>
                     </h2>
 
-                    <p>
-                        At The Hotel Tirupati, we believe that a great stay
-                        is about more than just a comfortable room. That's
-                        why we offer a range of thoughtful services designed
-                        to make your visit convenient and enjoyable.
-                    </p>
-
-                    <p>
-                        Whether you are travelling for business, enjoying
-                        a family trip or simply looking for a relaxing stay,
-                        our team is always ready to help.
-                    </p>
+                    {!! $what_we_offer->description !!}
 
                     <a href="{{ route('frontend.contact') }}"
                        class="service-orange-btn">
@@ -171,168 +175,34 @@
 
         <div class="row g-4 mt-4">
 
-
-            <!-- Service 1 -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="hotel-service-card">
-
-                    <div class="service-card-icon">
-                        <i class="ri-hotel-bed-line"></i>
+            @foreach ($services as $service)
+        
+                <div class="col-lg-4 col-md-6">
+        
+                    <div class="hotel-service-card">
+        
+                        <div class="service-card-icon">
+                            <img src="{{ asset($service->image) }}"
+                                alt="{{ $service->title }}">
+                        </div>
+        
+                        <h4>{{ $service->title }}</h4>
+        
+                        <p>
+                            {{ $service->short_description }}
+                        </p>
+        
+                        <a href="#">
+                            Learn More
+                            <i class="ri-arrow-right-line"></i>
+                        </a>
+        
                     </div>
-
-                    <h4>Comfortable Rooms</h4>
-
-                    <p>
-                        Relax in clean, cozy and thoughtfully designed
-                        rooms made for a peaceful stay.
-                    </p>
-
-                    <a href="">
-                        Explore Rooms
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
+        
                 </div>
-
-            </div>
-
-
-            <!-- Service 2 -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="hotel-service-card">
-
-                    <div class="service-card-icon">
-                        <i class="ri-restaurant-2-line"></i>
-                    </div>
-
-                    <h4>Delicious Food</h4>
-
-                    <p>
-                        Enjoy fresh local and international dishes
-                        prepared with quality ingredients and care.
-                    </p>
-
-                    <a href="#">
-                        View Food Menu
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Service 3 -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="hotel-service-card">
-
-                    <div class="service-card-icon">
-                        <i class="ri-wifi-line"></i>
-                    </div>
-
-                    <h4>Free Wi-Fi</h4>
-
-                    <p>
-                        Stay connected with complimentary Wi-Fi
-                        available throughout the hotel.
-                    </p>
-
-                    <a href="#">
-                        Learn More
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Service 4 -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="hotel-service-card">
-
-                    <div class="service-card-icon">
-                        <i class="ri-parking-box-line"></i>
-                    </div>
-
-                    <h4>Free Parking</h4>
-
-                    <p>
-                        Enjoy convenient and secure parking during
-                        your stay with us.
-                    </p>
-
-                    <a href="#">
-                        Learn More
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Service 5 -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="hotel-service-card">
-
-                    <div class="service-card-icon">
-                        <i class="ri-t-shirt-line"></i>
-                    </div>
-
-                    <h4>Laundry Service</h4>
-
-                    <p>
-                        Keep your clothes fresh and clean with our
-                        convenient laundry service.
-                    </p>
-
-                    <a href="#">
-                        Learn More
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
-
-            <!-- Service 6 -->
-
-            <div class="col-lg-4 col-md-6">
-
-                <div class="hotel-service-card">
-
-                    <div class="service-card-icon">
-                        <i class="ri-car-line"></i>
-                    </div>
-
-                    <h4>Airport Pickup</h4>
-
-                    <p>
-                        Start your journey comfortably with our
-                        convenient airport pickup service.
-                    </p>
-
-                    <a href="#">
-                        Learn More
-                        <i class="ri-arrow-right-line"></i>
-                    </a>
-
-                </div>
-
-            </div>
-
+        
+            @endforeach
+        
         </div>
 
     </div>
@@ -360,7 +230,7 @@
 
                         <span></span>
 
-                        <p>Delicious Dining</p>
+                        <p>{{ $delicious_dining->title }}</p>
 
                     </div>
 
@@ -370,10 +240,7 @@
                     </h2>
 
                     <p>
-                        Enjoy a variety of fresh, local and continental
-                        dishes prepared with care. From traditional Nepali
-                        meals to familiar international favorites, our menu
-                        is designed to satisfy every guest.
+                       {{$delicious_dining->short_description}}
                     </p>
 
                     <div class="service-food-points">
@@ -416,7 +283,7 @@
                 <div class="service-feature-image">
 
                     <img
-                        src="{{ asset('frontend/assets/image/food.jpg') }}"
+                        src="{{ asset($delicious_dining->image_1) }}"
                         alt="Hotel Restaurant"
                     >
 

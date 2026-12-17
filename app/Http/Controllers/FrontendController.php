@@ -81,22 +81,25 @@ class FrontendController extends Controller
         $teams = Team::where('status', 1)->oldest("order")->get();
         $whychoose = WhyChooseUs::where('status', 1)->oldest("order")->get();
         $objectives = Page::where('status', 1)->where('slug', 'objectives')->first();
-        return view('frontend.about.index', compact('about_us','why_choose_us','whychoose','objectives','our_vision','our_mission', 'why_us', 'teams'));
+        $facilities = Page::where('status', 1)->where('slug', 'facilities')->first();
+        return view('frontend.about.index', compact('about_us','facilities','why_choose_us','whychoose','objectives','our_vision','our_mission', 'why_us', 'teams'));
     }
     public function service()
     {
         $service_page = Page::where('status', 1)->where('slug', 'service')->first();
         $services = Service::where('status', 1)->oldest("order")->get();
-
-        return view('frontend.service.index', compact('service_page', 'services'));
+        $what_we_offer= Page::where('status', 1)->where('slug', 'what-we-offer')->first();
+        $delicious_dining = Page::where('status', 1)->where('slug', 'delicious-dining')->first();
+        return view('frontend.service.index', compact('service_page','delicious_dining','what_we_offer', 'services'));
     }
     function servicesingle($slug)
     {
         $service_page = Page::where('status', 1)->where('slug', 'service')->first();
         $servicesingle = Service::where('slug', $slug)->where('status', 1)->first();
         $services = Service::where('status', 1)->oldest("order")->get();
+        $delicious_dining = Page::where('status', 1)->where('slug', 'delicious-dining')->first();
 
-        return view('frontend.service.show', compact('servicesingle', 'services', 'service_page'));
+        return view('frontend.service.show', compact('servicesingle','delicious_dining', 'services', 'service_page'));
     }
     public function room()
     {

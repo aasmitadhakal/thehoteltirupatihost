@@ -41,20 +41,20 @@
                                     href="{{ route('frontend.event') }}">Our
                                     Event</a>
                             </li>
-                            <li>
+                            {{-- <li>
                                 <a class="dropdown-item hover-effect border-css" href="{{ route('frontend.gallery') }}"
                                     class="nav-link  nav-text">Gallery</a>
-                            </li>
+                            </li> --}}
                             <li><a class="dropdown-item hover-effect border-css"
                                     href="{{ route('frontend.messagefromfounder') }}">Message From Ceo</a>
                             </li>
-                            <li><a class="dropdown-item hover-effect border-css"
+                            {{-- <li><a class="dropdown-item hover-effect border-css"
                                     href="{{ route('frontend.messagefromdirector') }}">Message From Managing
                                     Director</a>
                             </li>
                             <li><a class="dropdown-item hover-effect border-css"
                                     href="{{ route('frontend.interviewquestion') }}">Interview Questions</a>
-                            </li>
+                            </li> --}}
                             {{-- <li><a class="dropdown-item hover-effect border-css"
                                     href="{{ route('frontend.testimonial') }}">Testimonial</a>
                             </li> --}}

@@ -16,7 +16,21 @@
      ABOUT PAGE HERO
 ========================================= -->
 
-<section class="about-page-hero">
+<section class="about-page-hero"
+    style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
 
     <div class="container">
 
@@ -239,11 +253,9 @@
                         <span>Under One Roof</span>
                     </h2>
 
-                    <p>
-                        We provide convenient facilities and thoughtful
-                        services to make your stay easy, comfortable
-                        and enjoyable.
-                    </p>
+                    <div>
+                        {!! $facilities->description !!}
+                    </div>
 
 
                     <div class="row g-3">
