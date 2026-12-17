@@ -327,29 +327,36 @@
                             <div class="col-lg-4 col-md-6 col-12">
                                 <div class="room-card">
                                     <div class="room-image">
-                                        <img src="{{ asset($room->image_1) }}" alt="{{ $room->title }}">
+                                        <img src="{{ asset($room->image) }}" alt="{{ $room->title }}">
                                     </div>
+                                
                                     <div class="room-card-content">
-                                        <h5>
-                                            {{ $room->title }}
-                                        </h5>
+                                        <h5>{{ $room->title }}</h5>
+                                
                                         <div class="room-details">
+                                
                                             <span>
                                                 <i class="fas fa-user"></i>
-                                                {{ $room->capacity ?? 2 }} Adults
+                                                {{ $room->capacity ?? '' }} Adults
                                             </span>
+                                
                                             <span>
                                                 <i class="fas fa-bed"></i>
-                                                {{ $room->beds ?? 1 }} Bed
+                                                {{ $room->beds ?? '' }} Bed
                                             </span>
+                                
+                                            <span>
+                                                <i class="fas fa-snowflake"></i>
+                                                {{ $room->field1 ?? 'Non-AC' }}
+                                            </span>
+                                
                                         </div>
+                                
                                         <div class="room-price">
-                                            <strong>
-                                                ${{ $room->price ?? '80' }}
-                                            </strong>
-
+                                            <strong>${{ $room->price ?? '' }}</strong>
                                             <small>/ night</small>
                                         </div>
+                                
                                         <a href="" class="room-book-btn">
                                             Book Now
                                         </a>
