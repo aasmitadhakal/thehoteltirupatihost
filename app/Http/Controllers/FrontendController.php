@@ -122,9 +122,10 @@ class FrontendController extends Controller
     public function menu()
     {
         $menu_page = Page::where('status', 1)->where('slug', 'menu')->first();
+        $food_menu= Page::where('status', 1)->where('slug', 'food-menu')->first();
         // $menus = menu::where('status', 1)->oldest("order")->get();
 
-        return view('frontend.menu.index', compact('menu_page'));
+        return view('frontend.menu.index', compact('menu_page','food_menu'));
     }
     function menusingle($slug)
     {

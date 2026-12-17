@@ -59,19 +59,13 @@
     <section class="rooms-intro-section">
 
         <div class="container">
-
             <div class="row align-items-center g-5">
 
                 <div class="col-lg-6">
-
                     <div class="rooms-intro-image">
-
                         <img src="{{ asset($stay_with_us->image_1) }}" alt="Comfortable Hotel Room">
-
                         <div class="rooms-image-note">
-
                             <i class="ri-hotel-bed-line"></i>
-
                             <div>
                                 <strong>Comfortable Stay</strong>
                                 <small>Relax • Rest • Enjoy</small>

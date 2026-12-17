@@ -55,7 +55,7 @@
                 <div class="menu-intro-image">
 
                     <img
-                        src="{{ asset('frontend/assets/image/food.jpg') }}"
+                        src="{{ asset($food_menu->image_1) }}"
                         alt="Hotel Tirupati Food"
                     >
 
@@ -82,7 +82,7 @@
 
                     <div class="menu-section-label">
                         <span></span>
-                        <p>Food Menu</p>
+                        <p>{{$food_menu->title}}</p>
                     </div>
 
                     <h2>
@@ -91,17 +91,10 @@
                     </h2>
 
                     <p>
-                        At The Hotel Tirupati, we believe that good
-                        food makes every stay more memorable. Our
-                        kitchen brings together traditional Nepali
-                        flavors and delicious international favorites.
+                        {{$food_menu->short_description}}
                     </p>
 
-                    <p>
-                        From a hearty breakfast to a relaxing dinner,
-                        every dish is prepared with fresh ingredients
-                        and served with care.
-                    </p>
+                  
 
                     <div class="menu-intro-features">
 
@@ -561,7 +554,7 @@
 {{-- =========================================
      CHEF / FOOD EXPERIENCE
 ========================================= --}}
-<section class="food-experience-section">
+{{-- <section class="food-experience-section">
 
     <div class="container">
 
@@ -655,7 +648,7 @@
 
     </div>
 
-</section>
+</section> --}}
 
 
 {{-- =========================================
