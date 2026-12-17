@@ -105,16 +105,19 @@ class FrontendController extends Controller
     {
         $room_page = Page::where('status', 1)->where('slug', 'room')->first();
         // $rooms = room::where('status', 1)->oldest("order")->get();
+        $rooms = Country::where('status', 1)->oldest("order")->get();
+        $room_facilities = Page::where('status', 1)->where('slug', 'room-facilities')->first();
+        $stay_with_us = Page::where('status', 1)->where('slug', 'stay-with-us')->first();
 
-        return view('frontend.room.index', compact('room_page'));
+        return view('frontend.room.index', compact('room_page','stay_with_us','rooms','room_facilities'));
     }
     function roomsingle($slug)
     {
         $room_page = Page::where('status', 1)->where('slug', 'room')->first();
         // $roomsingle = room::where('slug', $slug)->where('status', 1)->first();
-        // $rooms = room::where('status', 1)->oldest("order")->get();
+        $rooms = Country::where('status', 1)->oldest("order")->get();
 
-        return view('frontend.room.show', compact( 'room_page'));
+        return view('frontend.room.show', compact( 'room_page','rooms'));
     }
     public function menu()
     {
