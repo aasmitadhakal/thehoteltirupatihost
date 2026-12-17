@@ -16,6 +16,11 @@ return new class extends Migration
             $table->integer('order')->default(1)->nullable();
             $table->boolean('status')->default(0);
             $table->string('title')->nullable();
+            $table->string('field2')->nullable();
+            $table->string('field1')->nullable();
+            $table->string('price')->nullable();
+            $table->string('beds')->nullable();
+            $table->string('capacity')->nullable();
             $table->mediumText('short_description')->nullable();
             $table->longText('description')->nullable();
             $table->string('image')->nullable();

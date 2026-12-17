@@ -64,11 +64,12 @@ class FrontendController extends Controller
 
         $abroadstudies = Country::where('status', 1)->oldest("order")->get();
        
-
+        $facilities = Page::where('status', 1)->where('slug', 'facilities')->first();
         $faq_page = Page::where('status', 1)->where('slug', 'faq')->first();
         $members = Member::where('status', 1)->oldest("order")->get();
-
-        return view('frontend.home.index', compact('sliders','popup','faq_page',  'faq', 'abroadstudies', 'universities', 'courses', 'countries', 'blogs', 'services', 'about_us', 'why_choose_us', 'teams', 'testimonials','members'));
+        $explore_around = Page::where('status', 1)->where('slug', 'explore-around')->first();
+        $history = Page::where('status', 1)->where('slug', 'history')->first();
+        return view('frontend.home.index', compact('sliders','facilities','history','explore_around','popup','faq_page',  'faq', 'abroadstudies', 'universities', 'courses', 'countries', 'blogs', 'services', 'about_us', 'why_choose_us', 'teams', 'testimonials','members'));
     }
     public function about()
     {

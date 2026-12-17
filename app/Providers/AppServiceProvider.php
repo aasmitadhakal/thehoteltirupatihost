@@ -49,7 +49,6 @@ class AppServiceProvider extends ServiceProvider
         $footerpartner = Member::where('status', 1)->orderBy('order')->limit(5)->get() ?? [];
         View::Share('footerpartner', $footerpartner);
 
-    
         Paginator::useBootstrapFive();
     }
 }

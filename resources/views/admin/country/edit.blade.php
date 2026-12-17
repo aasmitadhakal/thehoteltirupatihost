@@ -83,6 +83,43 @@
                                 @enderror
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="mb-4 col-md-8">
+                                <label for="capacity" class="form-label">capacity</label>
+                                <input type="text" class="form-control" id="capacity" name="capacity"
+                                    placeholder="capacity" value="{{ old('capacity', ${$name}->capacity) }}" />
+                                @error('capacity')
+                                    <p class="text-danger">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div class="mb-4 col-md-4">
+                                <label for="beds" class="form-label">beds</label>
+                                <input type="text" class="form-control" id="beds" name="beds"
+                                    placeholder="Slug" value="{{ old('beds', ${$name}->beds) }}" />
+                                @error('beds')
+                                    <p class="text-danger">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="mb-4 col-md-8">
+                                <label for="price" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="price" name="price"
+                                    placeholder="price" value="{{ old('price', ${$name}->price) }}" />
+                                @error('price')
+                                    <p class="text-danger">{{ $message }}</p>
+                                @enderror
+                            </div>
+                            <div class="mb-4 col-md-4">
+                                <label for="field1" class="form-label">field1</label>
+                                <input type="text" class="form-control" id="field1" name="field1"
+                                    placeholder="Slug" value="{{ old('field1', ${$name}->field1) }}" />
+                                @error('field1')
+                                    <p class="text-danger">{{ $message }}</p>
+                                @enderror
+                            </div>
+                        </div>
 
                     </div>
 

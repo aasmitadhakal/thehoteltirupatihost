@@ -60,76 +60,28 @@
                             </li> --}}
                         </ul>
                     </li>
-                    <li class="nav-item  dropdown nav-margin">
-                        <a class="nav-link dropdown-toggle nav-text" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Service
-                            <i class="ri-arrow-down-s-line"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown_border nav-text">
-                            @foreach ($header_services as $service)
-                                <li><a class="dropdown-item hover-effect border-css"
-                                        href="{{ route('frontend.servicesingle', $service->slug) }}">{{ $service->title }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
+                    <li class="nav-item nav-margin">
+                        <a href="{{ route('frontend.service') }}" class="nav-link  nav-text">Service</a>
                     </li>
-                    <li class="nav-item  dropdown nav-margin">
-                        <a class="nav-link dropdown-toggle nav-text" href="{{ route('frontend.abroad') }}" role="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                            Study Abroad
-                            <i class="ri-arrow-down-s-line"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown_border nav-text">
-                            @foreach ($footer_countries as $country)
-                                <li><a class="dropdown-item hover-effect border-css"
-                                        href="{{ route('frontend.abroadsingle', $country->slug) }}">{{ $country->title }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
+                    <li class="nav-item nav-margin">
+                        <a href="{{ route('frontend.room') }}" class="nav-link  nav-text">Room</a>
                     </li>
-                    <li class="nav-item dropdown nav-margin">
-                        <a class="nav-link dropdown-toggle nav-text" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Test Preparation
-                            <i class="ri-arrow-down-s-line"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown_border nav-text">
-                            @foreach ($footer_course as $course)
-                                <li><a class="dropdown-item hover-effect border-css"
-                                        href="{{ route('frontend.coursesingle', $course->slug) }}">{{ $course->title }}</a>
-                                </li>
-                            @endforeach
-                        </ul>
+                    <li class="nav-item nav-margin">
+                        <a href="{{ route('frontend.menu') }}" class="nav-link  nav-text">Menu</a>
                     </li>
-                    {{-- <li class="nav-item dropdown nav-margin">
-                        <a class="nav-link dropdown-toggle nav-text" href="#" role="button" data-bs-toggle="dropdown"
-                            aria-expanded="false">
-                            Our Services
-                            <i class="ri-arrow-down-s-line"></i>
-                        </a>
-                        <ul class="dropdown-menu dropdown_border nav-text">
-                            @foreach ($footer_services as $service)
-                            <li><a class="dropdown-item hover-effect border-css"
-                                    href="{{ route('frontend.servicesingle', $service->slug) }}">{{ $service->title
-                                    }}</a>
-                            </li>
-                            @endforeach
-                        </ul>
-                    </li> --}}
-
+                 
                     <li class="nav-item nav-margin">
                         <a href="{{ route('frontend.blog') }}" class="nav-link  nav-text">Blog</a>
                     </li>
                     {{-- <li class="nav-item nav-margin">
                         <a href="{{ route('frontend.studentvoice') }}" class="nav-link  nav-text">Student Voice</a>
                     </li> --}}
-                    <li class="nav-item nav-margin">
+                    {{-- <li class="nav-item nav-margin">
                         <a href="{{ route('frontend.contact') }}" class="nav-link  nav-text">Contact Us</a>
-                    </li>
+                    </li> --}}
                 </ul>
-                <a href="{{route('frontend.register')}}" class="mb-3">
-                    <button class="btn1">Register</button>
+                <a href="{{route('frontend.contact')}}" class="mb-3">
+                    <button class="btn1">Contact Us</button>
                 </a>
             </div>
         </div>

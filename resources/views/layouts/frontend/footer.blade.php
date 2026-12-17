@@ -38,13 +38,13 @@
                                 </div>
                                 <div class="d-flex gap-2 py-1 f-text  "><i class="ri-phone-fill icons-css"></i>
                                     <a
-                                        href="tel:{{ $settings['site_phone'] ?? '+123456789' }}">{{ $settings['site_phone'] ?? '98777776' }}</a>
+                                        href="tel:{{ $settings['site_phone'] ?? '056590790' }}">{{ $settings['site_phone'] ?? '98777776' }}</a>
                                 </div>
                                 <div class="d-flex gap-2 py-1 f-text">
                                     <i class="ri-time-line icons-css"></i>
                                     <div>
                                         <p class="mb-1"><strong>Office Hours</strong></p>
-                                        <p class="mb-0">6:00 AM – 6:00 PM</p>
+                                        <p class="mb-0">24 Hour Open</p>
                                         {{-- <p class="mb-0 small text-muted">
                                             Closed on Saturdays, Public Holidays,<br>
                                             and Consultancy-Designated Holidays
