@@ -28,6 +28,7 @@ use App\Http\Controllers\admin\WhyChooseUsController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\admin\ContactInquiryController;
 use App\Http\Controllers\admin\InterviewQuestionController;
+use App\Http\Controllers\admin\MenuController;
 
 // Route::get('/', function () 
 //     return view('welcome');
@@ -73,6 +74,7 @@ Route::group(
         Route::resource('course', CourseController::class);
         Route::resource('page', PageController::class);
         Route::resource('blog', BlogController::class);
+        Route::resource('menu', MenuController::class);
         Route::resource('event', EventController::class);
         Route::resource('interviewquestion', InterviewQuestionController::class);
         Route::resource('team', TeamController::class);

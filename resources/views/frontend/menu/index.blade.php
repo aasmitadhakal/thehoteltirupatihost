@@ -5,7 +5,21 @@
 {{-- =========================================
      MENU HERO
 ========================================= --}}
-<section class="menu-page-hero">
+<section class="about-page-hero"
+    style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
 
     <div class="container">
 
@@ -156,26 +170,16 @@
         {{-- CATEGORY BUTTONS --}}
         <div class="menu-category-tabs">
 
-            <button class="active">
+            <button type="button" class="active" data-filter="all">
                 All
             </button>
-
-            <button>
-                Nepali
-            </button>
-
-            <button>
-                Continental
-            </button>
-
-            <button>
-                Local Special
-            </button>
-
-            <button>
-                Beverages
-            </button>
-
+        
+            @foreach($menuTypes as $type)
+                <button type="button" data-filter="{{ Str::slug($type) }}">
+                    {{ $type }}
+                </button>
+            @endforeach
+        
         </div>
 
 
@@ -184,364 +188,52 @@
         ====================================== --}}
         <div class="row g-4 mt-3">
 
+            <div class="row g-4 mt-3" id="menuItems">
 
-            {{-- ITEM 1 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Nepali Thali"
-                        >
-
-                        <span class="menu-food-category">
-                            Nepali
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Nepali Thali</h3>
-
-                            <strong>$12</strong>
-
+                @forelse($menus as $menu)
+            
+                    <div class="col-lg-4 col-md-6 menu-item"
+                         data-category="{{ Str::slug($menu->type ?? '') }}">
+            
+                        <div class="menu-food-card">
+            
+                            <div class="menu-food-image">
+            
+                                <img src="{{ asset($menu->image) }}"
+                                     alt="{{ $menu->title }}">
+            
+                                <span class="menu-food-category">
+                                    {{ $menu->type }}
+                                </span>
+            
+                            </div>
+            
+                            <div class="menu-food-content">
+            
+                                <div class="menu-food-title">
+                                    <h3>{{ $menu->title }}</h3>
+            
+                                    <strong>
+                                        Rs. {{ number_format($menu->price) }}
+                                    </strong>
+                                </div>
+            
+                                <p>{{ $menu->short_description }}</p>
+            
+                            </div>
+            
                         </div>
-
-                        <p>
-                            Traditional Nepali meal served with
-                            rice, dal, vegetables, achar and curry.
-                        </p>
-
+            
                     </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 2 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Chicken Curry"
-                        >
-
-                        <span class="menu-food-category">
-                            Local Special
-                        </span>
-
+            
+                @empty
+            
+                    <div class="col-12 text-center">
+                        <p>No menu items available.</p>
                     </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Chicken Curry</h3>
-
-                            <strong>$10</strong>
-
-                        </div>
-
-                        <p>
-                            Tender chicken cooked with aromatic
-                            Nepali spices and fresh herbs.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 3 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Momo"
-                        >
-
-                        <span class="menu-food-category">
-                            Nepali
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Chicken Momo</h3>
-
-                            <strong>$8</strong>
-
-                        </div>
-
-                        <p>
-                            Soft steamed dumplings filled with
-                            seasoned chicken and served with achar.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 4 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Chicken Pizza"
-                        >
-
-                        <span class="menu-food-category">
-                            Continental
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Chicken Pizza</h3>
-
-                            <strong>$14</strong>
-
-                        </div>
-
-                        <p>
-                            Freshly baked pizza topped with chicken,
-                            vegetables and melted cheese.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 5 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Club Sandwich"
-                        >
-
-                        <span class="menu-food-category">
-                            Continental
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Club Sandwich</h3>
-
-                            <strong>$9</strong>
-
-                        </div>
-
-                        <p>
-                            Fresh bread layered with chicken,
-                            vegetables, egg and delicious sauce.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 6 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Fresh Juice"
-                        >
-
-                        <span class="menu-food-category">
-                            Beverage
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Fresh Fruit Juice</h3>
-
-                            <strong>$5</strong>
-
-                        </div>
-
-                        <p>
-                            Freshly prepared seasonal fruit juice
-                            served chilled.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 7 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Fried Rice"
-                        >
-
-                        <span class="menu-food-category">
-                            Local Special
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Chicken Fried Rice</h3>
-
-                            <strong>$9</strong>
-
-                        </div>
-
-                        <p>
-                            Flavorful fried rice prepared with
-                            chicken, vegetables and fresh herbs.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 8 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Pasta"
-                        >
-
-                        <span class="menu-food-category">
-                            Continental
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Chicken Pasta</h3>
-
-                            <strong>$11</strong>
-
-                        </div>
-
-                        <p>
-                            Creamy pasta prepared with chicken,
-                            herbs and fresh vegetables.
-                        </p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            {{-- ITEM 9 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <div class="menu-food-card">
-
-                    <div class="menu-food-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/food.jpg') }}"
-                            alt="Milk Tea"
-                        >
-
-                        <span class="menu-food-category">
-                            Beverage
-                        </span>
-
-                    </div>
-
-                    <div class="menu-food-content">
-
-                        <div class="menu-food-title">
-
-                            <h3>Milk Tea</h3>
-
-                            <strong>$3</strong>
-
-                        </div>
-
-                        <p>
-                            Warm and refreshing Nepali-style milk
-                            tea prepared with aromatic spices.
-                        </p>
-
-                    </div>
-
-                </div>
-
+            
+                @endforelse
+            
             </div>
 
         </div>
@@ -707,5 +399,44 @@
     </div>
 
 </section>
-
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    
+        const buttons = document.querySelectorAll('.menu-category-tabs button');
+        const items = document.querySelectorAll('.menu-item');
+    
+        buttons.forEach(button => {
+    
+            button.addEventListener('click', function () {
+    
+                // Remove active class from all buttons
+                buttons.forEach(btn => btn.classList.remove('active'));
+    
+                // Add active class to clicked button
+                this.classList.add('active');
+    
+                const selectedCategory = this.dataset.filter;
+    
+                // Filter menu items
+                items.forEach(item => {
+    
+                    const itemCategory = item.dataset.category;
+    
+                    if (
+                        selectedCategory === 'all' ||
+                        itemCategory === selectedCategory
+                    ) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+    
+                });
+    
+            });
+    
+        });
+    
+    });
+    </script>
 @endsection

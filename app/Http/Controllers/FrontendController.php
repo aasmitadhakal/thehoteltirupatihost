@@ -25,6 +25,7 @@ use App\Models\CountryLocation;
 use App\Models\Event;
 use App\Models\Gallery;
 use App\Models\InterviewQuestion;
+use App\Models\Menu;
 use App\Models\Popup;
 use Illuminate\Support\Facades\Validator;
 
@@ -121,11 +122,29 @@ class FrontendController extends Controller
     }
     public function menu()
     {
-        $menu_page = Page::where('status', 1)->where('slug', 'menu')->first();
-        $food_menu= Page::where('status', 1)->where('slug', 'food-menu')->first();
-        // $menus = menu::where('status', 1)->oldest("order")->get();
-
-        return view('frontend.menu.index', compact('menu_page','food_menu'));
+        $menu_page = Page::where('status', 1)
+            ->where('slug', 'menu')
+            ->first();
+    
+        $food_menu = Page::where('status', 1)
+            ->where('slug', 'food-menu')
+            ->first();
+    
+        $menus = Menu::where('status', 1)
+            ->orderBy('order', 'asc')
+            ->get();
+    
+        $menuTypes = Menu::where('status', 1)
+            ->whereNotNull('type')
+            ->distinct()
+            ->pluck('type');
+    
+        return view('frontend.menu.index', compact(
+            'menu_page',
+            'food_menu',
+            'menus',
+            'menuTypes'
+        ));
     }
     function menusingle($slug)
     {

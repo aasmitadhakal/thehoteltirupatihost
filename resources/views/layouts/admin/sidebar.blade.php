@@ -123,6 +123,12 @@
                 <div>Services</div>
             </a>
         </li>
+        <li class="menu-item {{ Request::segment(2) == 'menu' ? 'active' : '' }}">
+            <a href="{{ route('menu.index') }}" class="menu-link">
+                <i class="menu-icon tf-icons bx bx-server"></i>
+                <div>Menus</div>
+            </a>
+        </li>
         {{-- <li class="menu-item {{ Request::segment(2) == 'contact' ? 'active' : '' }}">
             <a href="{{ route('contact.index') }}" class="menu-link">
                 <i class="menu-icon tf-icons bx bxs-phone"></i>

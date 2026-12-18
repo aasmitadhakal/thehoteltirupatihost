@@ -16,7 +16,21 @@
 {{-- =========================================
     BLOG HERO
 ========================================= --}}
-<section class="blog-page-hero">
+<section class="about-page-hero"
+    style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
 
     <div class="container">
 
@@ -132,23 +146,15 @@
                         base while discovering the beauty and
                         culture around you.
                     </p>
-
                     <a href="#" class="blog-read-btn">
                         Read More
                         <i class="ri-arrow-right-line"></i>
                     </a>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
-
-
 {{-- =========================================
     BLOG LIST
 ========================================= --}}
@@ -181,347 +187,73 @@
 
         <div class="row g-4 mt-4">
 
-
-            {{-- BLOG 1 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <article class="blog-card">
-
-                    <div class="blog-card-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/blog1.jpg') }}"
-                            alt="Places to Visit in Nepal"
-                        >
-
-                        <span class="blog-category">
-                            Travel
-                        </span>
-
-                    </div>
-
-                    <div class="blog-card-content">
-
-                        <div class="blog-card-meta">
-
-                            <span>
-                                <i class="ri-calendar-line"></i>
-                                Sep 18, 2026
+            @forelse($blog as $blog)
+        
+                <div class="col-lg-4 col-md-6">
+        
+                    <article class="blog-card">
+        
+                        <div class="blog-card-image">
+        
+                            <img
+                                src="{{ asset($blog->image) }}"
+                                alt="{{ $blog->title }}"
+                            >
+        
+                            <span class="blog-category">
+                                {{ $blog->category }}
                             </span>
-
-                            <span>
-                                <i class="ri-time-line"></i>
-                                5 min read
-                            </span>
-
+        
                         </div>
-
-                        <h3>
-                            7 Beautiful Places You Should
-                            Visit in Nepal
-                        </h3>
-
-                        <p>
-                            From peaceful lakes to beautiful
-                            mountains, discover some of Nepal's
-                            most memorable destinations.
-                        </p>
-
-                        <a href="#" class="blog-card-link">
-                            Read Article
-                            <i class="ri-arrow-right-line"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-
-            {{-- BLOG 2 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <article class="blog-card">
-
-                    <div class="blog-card-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/blog2.jpg') }}"
-                            alt="Nepali Food"
-                        >
-
-                        <span class="blog-category">
-                            Food
-                        </span>
-
-                    </div>
-
-                    <div class="blog-card-content">
-
-                        <div class="blog-card-meta">
-
-                            <span>
-                                <i class="ri-calendar-line"></i>
-                                Sep 15, 2026
-                            </span>
-
-                            <span>
-                                <i class="ri-time-line"></i>
-                                4 min read
-                            </span>
-
+        
+                        <div class="blog-card-content">
+        
+                            <div class="blog-card-meta">
+        
+                                <span>
+                                    <i class="ri-calendar-line"></i>
+                                    {{ $blog->created_at->format('M d, Y') }}
+                                </span>
+        
+                                <span>
+                                    <i class="ri-time-line"></i>
+                                    {{ $blog->read_time ?? '5' }} min read
+                                </span>
+        
+                            </div>
+        
+                            <h3>
+                                {{ $blog->title }}
+                            </h3>
+        
+                            <p>
+                                {{ Str::limit(strip_tags($blog->short_description), 120) }}
+                            </p>
+        
+                            <a href=""
+                               class="blog-card-link">
+        
+                                Read Article
+                                <i class="ri-arrow-right-line"></i>
+        
+                            </a>
+        
                         </div>
-
-                        <h3>
-                            A Taste of Nepal:
-                            Must-Try Local Foods
-                        </h3>
-
-                        <p>
-                            Explore delicious Nepali dishes
-                            and traditional flavors that every
-                            visitor should experience.
-                        </p>
-
-                        <a href="#" class="blog-card-link">
-                            Read Article
-                            <i class="ri-arrow-right-line"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-
-            {{-- BLOG 3 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <article class="blog-card">
-
-                    <div class="blog-card-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/blog3.jpg') }}"
-                            alt="Kathmandu Travel"
-                        >
-
-                        <span class="blog-category">
-                            Kathmandu
-                        </span>
-
-                    </div>
-
-                    <div class="blog-card-content">
-
-                        <div class="blog-card-meta">
-
-                            <span>
-                                <i class="ri-calendar-line"></i>
-                                Sep 12, 2026
-                            </span>
-
-                            <span>
-                                <i class="ri-time-line"></i>
-                                6 min read
-                            </span>
-
-                        </div>
-
-                        <h3>
-                            Exploring Kathmandu:
-                            A Traveler's Guide
-                        </h3>
-
-                        <p>
-                            Discover temples, markets, food and
-                            hidden places around Kathmandu Valley.
-                        </p>
-
-                        <a href="#" class="blog-card-link">
-                            Read Article
-                            <i class="ri-arrow-right-line"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-
-            {{-- BLOG 4 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <article class="blog-card">
-
-                    <div class="blog-card-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/blog4.jpg') }}"
-                            alt="Hotel Stay"
-                        >
-
-                        <span class="blog-category">
-                            Hospitality
-                        </span>
-
-                    </div>
-
-                    <div class="blog-card-content">
-
-                        <div class="blog-card-meta">
-
-                            <span>
-                                <i class="ri-calendar-line"></i>
-                                Sep 08, 2026
-                            </span>
-
-                            <span>
-                                <i class="ri-time-line"></i>
-                                4 min read
-                            </span>
-
-                        </div>
-
-                        <h3>
-                            How to Choose the Perfect
-                            Hotel for Your Stay
-                        </h3>
-
-                        <p>
-                            A few simple things to consider when
-                            choosing comfortable accommodation
-                            for your next trip.
-                        </p>
-
-                        <a href="#" class="blog-card-link">
-                            Read Article
-                            <i class="ri-arrow-right-line"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-
-            {{-- BLOG 5 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <article class="blog-card">
-
-                    <div class="blog-card-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/blog5.jpg') }}"
-                            alt="Nepal Mountains"
-                        >
-
-                        <span class="blog-category">
-                            Adventure
-                        </span>
-
-                    </div>
-
-                    <div class="blog-card-content">
-
-                        <div class="blog-card-meta">
-
-                            <span>
-                                <i class="ri-calendar-line"></i>
-                                Sep 05, 2026
-                            </span>
-
-                            <span>
-                                <i class="ri-time-line"></i>
-                                5 min read
-                            </span>
-
-                        </div>
-
-                        <h3>
-                            A Weekend Escape Into
-                            the Mountains
-                        </h3>
-
-                        <p>
-                            Looking for a peaceful escape?
-                            Explore some wonderful mountain
-                            destinations near Kathmandu.
-                        </p>
-
-                        <a href="#" class="blog-card-link">
-                            Read Article
-                            <i class="ri-arrow-right-line"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
-
-            {{-- BLOG 6 --}}
-            <div class="col-lg-4 col-md-6">
-
-                <article class="blog-card">
-
-                    <div class="blog-card-image">
-
-                        <img
-                            src="{{ asset('frontend/assets/image/blog6.jpg') }}"
-                            alt="Hotel Experience"
-                        >
-
-                        <span class="blog-category">
-                            Experience
-                        </span>
-
-                    </div>
-
-                    <div class="blog-card-content">
-
-                        <div class="blog-card-meta">
-
-                            <span>
-                                <i class="ri-calendar-line"></i>
-                                Sep 01, 2026
-                            </span>
-
-                            <span>
-                                <i class="ri-time-line"></i>
-                                3 min read
-                            </span>
-
-                        </div>
-
-                        <h3>
-                            Making Your Hotel Stay
-                            More Comfortable
-                        </h3>
-
-                        <p>
-                            Simple ways to enjoy a relaxing,
-                            comfortable and memorable hotel stay.
-                        </p>
-
-                        <a href="#" class="blog-card-link">
-                            Read Article
-                            <i class="ri-arrow-right-line"></i>
-                        </a>
-
-                    </div>
-
-                </article>
-
-            </div>
-
+        
+                    </article>
+        
+                </div>
+        
+            @empty
+        
+                <div class="col-12 text-center">
+                    <p>No blogs available at the moment.</p>
+                </div>
+        
+            @endforelse
+        
         </div>
+        
 
     </div>
 
