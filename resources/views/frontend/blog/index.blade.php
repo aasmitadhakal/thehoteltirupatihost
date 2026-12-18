@@ -87,7 +87,7 @@
                 <div class="featured-blog-image">
 
                     <img
-                        src="{{ asset('frontend/assets/image/blog1.jpg') }}"
+                        src="{{ asset($featured_story->image_1) }}"
                         alt="Discover Nepal"
                     >
 
@@ -109,7 +109,7 @@
 
                         <span></span>
 
-                        <p>Featured Story</p>
+                        <p>{{$featured_story->title}}</p>
 
                     </div>
 
@@ -133,18 +133,7 @@
                     </div>
 
                     <p>
-                        Nepal is a country filled with beautiful
-                        mountains, ancient temples, peaceful
-                        landscapes and warm-hearted people.
-                        Whether you are visiting for adventure,
-                        culture or relaxation, Nepal has something
-                        special for everyone.
-                    </p>
-
-                    <p>
-                        Make The Hotel Tirupati your comfortable
-                        base while discovering the beauty and
-                        culture around you.
+                     {{$featured_story->short_description}}
                     </p>
                     <a href="#" class="blog-read-btn">
                         Read More
@@ -237,9 +226,7 @@
                                 <i class="ri-arrow-right-line"></i>
         
                             </a>
-        
                         </div>
-        
                     </article>
         
                 </div>
@@ -277,7 +264,7 @@
 
                         <span></span>
 
-                        <p>Travel Tips</p>
+                        <p>{{$travel_tips->title}}</p>
 
                     </div>
 
@@ -287,11 +274,7 @@
                     </h2>
 
                     <p>
-                        A good trip begins with good planning.
-                        From choosing the right accommodation
-                        to discovering local attractions, a few
-                        simple tips can make your journey easier
-                        and more enjoyable.
+                        {{$travel_tips->short_description}}
                     </p>
 
                     <div class="travel-tips-list">
@@ -328,7 +311,7 @@
                 <div class="travel-tip-image">
 
                     <img
-                        src="{{ asset('frontend/assets/image/blog5.jpg') }}"
+                        src="{{ asset($travel_tips->image_1) }}"
                         alt="Nepal Travel"
                     >
 

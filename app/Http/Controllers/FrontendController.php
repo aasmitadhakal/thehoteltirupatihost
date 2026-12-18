@@ -207,8 +207,10 @@ class FrontendController extends Controller
     function blog()
     {
         $blog_page = Page::where('status', 1)->where('slug', 'blog')->first();
+        $featured_story= Page::where('status', 1)->where('slug', 'featured-story')->first();
+        $travel_tips= Page::where('status', 1)->where('slug', 'travel-tips')->first();
         $blog = Blog::where('status', 1)->oldest("order")->get();
-        return view('frontend.blog.index', compact('blog', 'blog_page'));
+        return view('frontend.blog.index', compact('blog','featured_story','travel_tips', 'blog_page'));
     }
     function blogsingle($slug)
     {
