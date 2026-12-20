@@ -9246,3 +9246,44 @@ color: #1e8547;
     align-items: center;
     justify-content: center;
 }
+.hotelRoomSwiper {
+  overflow: hidden;
+  padding: 10px 5px 45px;
+}
+
+.hotelRoomSwiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.hotelRoomSwiper .hotel-room-card {
+  width: 100%;
+}
+
+/* Pagination */
+.hotelRoomSwiper .room-pagination {
+  position: relative;
+  bottom: auto;
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.room-pagination .swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  background: #d5d5d5;
+  opacity: 1;
+  border-radius: 20px;
+  transition: all 0.35s ease;
+  margin: 0 !important;
+}
+
+.room-pagination .swiper-pagination-bullet-active {
+  width: 28px;
+  background: #f58616;
+  border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(245, 134, 22, 0.3);
+}

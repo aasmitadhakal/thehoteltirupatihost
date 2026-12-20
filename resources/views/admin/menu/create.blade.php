@@ -49,9 +49,15 @@
                             </div>
                             <div class="row">
                                 <div class="mb-4 col-md-4">
-                                    <label for="type" class="form-label">type</label>
-                                    <input type="text" class="form-control" id="type" name="type"
-                                        placeholder="type" value="{{ old('type') }}" />
+                                    <label for="type" class="form-label">Type</label>
+                                    <select class="form-select" id="type" name="type">
+                                        <option value="">Select Type</option>
+                                        <option value="nepali_cuisine" {{ old('type') == 'nepali_cuisine' ? 'selected' : '' }}>Nepali Cuisine</option>
+                                        <option value="local_food" {{ old('type') == 'local_food' ? 'selected' : '' }}>Local Food</option>
+                                        <option value="beverage" {{ old('type') == 'beverage' ? 'selected' : '' }}>Beverage</option>
+                                        <option value="breakfast" {{ old('type') == 'breakfast' ? 'selected' : '' }}>Breakfast</option>
+                                    </select>
+                                
                                     @error('type')
                                         <p class="text-danger">{{ $message }}</p>
                                     @enderror

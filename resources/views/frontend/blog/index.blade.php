@@ -189,9 +189,9 @@
                                 alt="{{ $blog->title }}"
                             >
         
-                            <span class="blog-category">
+                            {{-- <span class="blog-category">
                                 {{ $blog->category }}
-                            </span>
+                            </span> --}}
         
                         </div>
         
@@ -304,36 +304,23 @@
                 </div>
 
             </div>
-
-
             <div class="col-lg-6">
-
                 <div class="travel-tip-image">
-
                     <img
                         src="{{ asset($travel_tips->image_1) }}"
                         alt="Nepal Travel"
                     >
-
                     <div class="travel-tip-note">
-
                         <i class="ri-map-pin-heart-line"></i>
-
                         <div>
                             <strong>Explore Nepal</strong>
                             <small>Create memories that last forever</small>
                         </div>
-
                     </div>
-
                 </div>
-
             </div>
-
         </div>
-
     </div>
-
 </section>
 
 

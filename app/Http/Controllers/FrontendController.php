@@ -64,13 +64,15 @@ class FrontendController extends Controller
         $universities = University::where('status', 1)->oldest("order")->get();
 
         $abroadstudies = Country::where('status', 1)->oldest("order")->get();
-       
+
         $facilities = Page::where('status', 1)->where('slug', 'facilities')->first();
         $faq_page = Page::where('status', 1)->where('slug', 'faq')->first();
         $members = Member::where('status', 1)->oldest("order")->get();
         $explore_around = Page::where('status', 1)->where('slug', 'explore-around')->first();
         $history = Page::where('status', 1)->where('slug', 'history')->first();
-        return view('frontend.home.index', compact('sliders','facilities','history','explore_around','popup','faq_page',  'faq', 'abroadstudies', 'universities', 'courses', 'countries', 'blogs', 'services', 'about_us', 'why_choose_us', 'teams', 'testimonials','members'));
+        return view('frontend.home.index', compact('sliders', 'facilities', 'history', 'explore_around', 
+        'popup', 'faq_page',  'faq', 'abroadstudies', 'universities', 'courses', 'countries', 'blogs', 
+        'services', 'about_us', 'why_choose_us', 'teams', 'testimonials', 'members'));
     }
     public function about()
     {
@@ -83,15 +85,15 @@ class FrontendController extends Controller
         $whychoose = WhyChooseUs::where('status', 1)->oldest("order")->get();
         $objectives = Page::where('status', 1)->where('slug', 'objectives')->first();
         $facilities = Page::where('status', 1)->where('slug', 'facilities')->first();
-        return view('frontend.about.index', compact('about_us','facilities','why_choose_us','whychoose','objectives','our_vision','our_mission', 'why_us', 'teams'));
+        return view('frontend.about.index', compact('about_us', 'facilities', 'why_choose_us', 'whychoose', 'objectives', 'our_vision', 'our_mission', 'why_us', 'teams'));
     }
     public function service()
     {
         $service_page = Page::where('status', 1)->where('slug', 'service')->first();
         $services = Service::where('status', 1)->oldest("order")->get();
-        $what_we_offer= Page::where('status', 1)->where('slug', 'what-we-offer')->first();
+        $what_we_offer = Page::where('status', 1)->where('slug', 'what-we-offer')->first();
         $delicious_dining = Page::where('status', 1)->where('slug', 'delicious-dining')->first();
-        return view('frontend.service.index', compact('service_page','delicious_dining','what_we_offer', 'services'));
+        return view('frontend.service.index', compact('service_page', 'delicious_dining', 'what_we_offer', 'services'));
     }
     function servicesingle($slug)
     {
@@ -100,7 +102,7 @@ class FrontendController extends Controller
         $services = Service::where('status', 1)->oldest("order")->get();
         $delicious_dining = Page::where('status', 1)->where('slug', 'delicious-dining')->first();
 
-        return view('frontend.service.show', compact('servicesingle','delicious_dining', 'services', 'service_page'));
+        return view('frontend.service.show', compact('servicesingle', 'delicious_dining', 'services', 'service_page'));
     }
     public function room()
     {
@@ -110,7 +112,7 @@ class FrontendController extends Controller
         $room_facilities = Page::where('status', 1)->where('slug', 'room-facilities')->first();
         $stay_with_us = Page::where('status', 1)->where('slug', 'stay-with-us')->first();
 
-        return view('frontend.room.index', compact('room_page','stay_with_us','rooms','room_facilities'));
+        return view('frontend.room.index', compact('room_page', 'stay_with_us', 'rooms', 'room_facilities'));
     }
     function roomsingle($slug)
     {
@@ -118,27 +120,27 @@ class FrontendController extends Controller
         // $roomsingle = room::where('slug', $slug)->where('status', 1)->first();
         $rooms = Country::where('status', 1)->oldest("order")->get();
 
-        return view('frontend.room.show', compact( 'room_page','rooms'));
+        return view('frontend.room.show', compact('room_page', 'rooms'));
     }
     public function menu()
     {
         $menu_page = Page::where('status', 1)
             ->where('slug', 'menu')
             ->first();
-    
+
         $food_menu = Page::where('status', 1)
             ->where('slug', 'food-menu')
             ->first();
-    
+
         $menus = Menu::where('status', 1)
             ->orderBy('order', 'asc')
             ->get();
-    
+
         $menuTypes = Menu::where('status', 1)
             ->whereNotNull('type')
             ->distinct()
             ->pluck('type');
-    
+
         return view('frontend.menu.index', compact(
             'menu_page',
             'food_menu',
@@ -152,7 +154,7 @@ class FrontendController extends Controller
         // $menusingle = menu::where('slug', $slug)->where('status', 1)->first();
         // $menus = menu::where('status', 1)->oldest("order")->get();
 
-        return view('frontend.menu.show', compact( 'menu_page'));
+        return view('frontend.menu.show', compact('menu_page'));
     }
     public function event()
     {
@@ -166,7 +168,7 @@ class FrontendController extends Controller
         $event_page = Page::where('status', 1)->where('slug', 'event')->first();
         $eventsingle = Event::where('slug', $slug)->where('status', 1)->first();
         $popular_events = Event::where('status', 1)->take(5)->get();
-        return view('frontend.event.show', compact('eventsingle', 'event_page','popular_events'));
+        return view('frontend.event.show', compact('eventsingle', 'event_page', 'popular_events'));
     }
     function abroadstudies()
     {
@@ -184,9 +186,8 @@ class FrontendController extends Controller
         if ($abroadstudiesingle) {
             $abroadstudiesingle->save();
             $abroads = Country::where('id', '!=', $abroadstudiesingle->id)->where('status', 1)->oldest("order")->limit(5)->get();
-           
         }
-        return view('frontend.abroad.show', compact('abroadstudiesingle','abroads','faq', 'abroad_page', 'universities','abroad'));
+        return view('frontend.abroad.show', compact('abroadstudiesingle', 'abroads', 'faq', 'abroad_page', 'universities', 'abroad'));
     }
     function course()
     {
@@ -207,10 +208,10 @@ class FrontendController extends Controller
     function blog()
     {
         $blog_page = Page::where('status', 1)->where('slug', 'blog')->first();
-        $featured_story= Page::where('status', 1)->where('slug', 'featured-story')->first();
-        $travel_tips= Page::where('status', 1)->where('slug', 'travel-tips')->first();
+        $featured_story = Page::where('status', 1)->where('slug', 'featured-story')->first();
+        $travel_tips = Page::where('status', 1)->where('slug', 'travel-tips')->first();
         $blog = Blog::where('status', 1)->oldest("order")->get();
-        return view('frontend.blog.index', compact('blog','featured_story','travel_tips', 'blog_page'));
+        return view('frontend.blog.index', compact('blog', 'featured_story', 'travel_tips', 'blog_page'));
     }
     function blogsingle($slug)
     {
@@ -251,7 +252,7 @@ class FrontendController extends Controller
     function studentvoice()
     {
         $gallery_page = Page::where('status', 1)->where('slug', 'testimonial')->first();
-      
+
         return view('frontend.studentvoice', compact('gallery_page'));
     }
     function visagrantes()
@@ -270,14 +271,14 @@ class FrontendController extends Controller
     function messagefromdirector()
     {
         $message_page_director = Page::where('status', 1)->where('slug', 'message-from-director')->first();
-       
+
         return view('frontend.messagefromdirector', compact('message_page_director'));
     }
     function interviewquestion()
     {
         $interviewquestion = Page::where('status', 1)->where('slug', 'interview-questions')->first();
         $question = InterviewQuestion::where('status', 1)->get();
-        return view('frontend.interviewquestion', compact('interviewquestion','question'));
+        return view('frontend.interviewquestion', compact('interviewquestion', 'question'));
     }
     public function contact()
     {

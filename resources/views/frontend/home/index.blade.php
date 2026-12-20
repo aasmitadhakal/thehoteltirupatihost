@@ -240,7 +240,7 @@
                         </h2>
                         {{-- Description --}}
                         <div class="about-description">
-                            {!! $about_us->description !!}
+                            {{ $about_us->short_description }}
                         </div>
                         {{-- ================= FEATURES ================= --}}
                         <div class="about-features">
@@ -322,56 +322,84 @@
                 </div>
                 {{-- ================= ROOM CARDS ================= --}}
                 <div class="col-lg-9 col-md-12">
-                    <div class="row g-3">
-                        @foreach ($countries->take(3) as $room)
-                            <div class="col-lg-4 col-md-6 col-12">
-                                <div class="room-card">
-                                    <div class="room-image">
-                                        <img src="{{ asset($room->image) }}" alt="{{ $room->title }}">
-                                    </div>
-                                
-                                    <div class="room-card-content">
-                                        <h5>{{ $room->title }}</h5>
-                                
-                                        <div class="room-details">
-                                
-                                            <span>
-                                                <i class="fas fa-user"></i>
-                                                {{ $room->capacity ?? '' }} Adults
+
+                    <div class="swiper hotelRoomSwiper">
+                        <div class="swiper-wrapper">
+
+                            @foreach ($countries as $room)
+                                <div class="swiper-slide">
+
+                                    {{-- Keep your existing hotel-room-card here --}}
+                                    <div class="hotel-room-card">
+
+                                        <div class="room-card-image">
+                                            <img src="{{ asset($room->image) }}" alt="{{ $room->title }}">
+
+                                            <span class="room-type-badge">
+                                                {{ $room->field1 }}
                                             </span>
-                                
-                                            <span>
-                                                <i class="fas fa-bed"></i>
-                                                {{ $room->beds ?? '' }} Bed
-                                            </span>
-                                
-                                            <span>
-                                                <i class="fas fa-snowflake"></i>
-                                                {{ $room->field1 ?? 'Non-AC' }}
-                                            </span>
-                                
                                         </div>
-                                
-                                        <div class="room-price">
-                                            <strong>${{ $room->price ?? '' }}</strong>
-                                            <small>/ night</small>
+
+                                        <div class="room-card-content">
+
+                                            <h3>{{ $room->title }}</h3>
+
+                                            <p class="room-short-description">
+                                                {{ $room->short_description }}
+                                            </p>
+
+                                            <div class="room-details">
+                                                <span>
+                                                    <i class="ri-user-line"></i>
+                                                    {{ $room->capacity }} Guests
+                                                </span>
+
+                                                <span>
+                                                    <i class="ri-hotel-bed-line"></i>
+                                                    {{ $room->beds }} Beds
+                                                </span>
+
+                                                <span>
+                                                    <i class="ri-snowflake-line"></i>
+                                                    {{ $room->field2 }}
+                                                </span>
+                                            </div>
+
+                                            <div class="room-card-bottom">
+
+                                                <div class="room-price">
+                                                    <strong> Nrs{{ $room->price }}</strong>
+                                                    <span>/ night</span>
+                                                </div>
+
+                                                <a href="{{ url('room-details/' . $room->slug) }}" class="room-book-btn">
+                                                    Book Now
+                                                    <i class="ri-arrow-right-line"></i>
+                                                </a>
+
+                                            </div>
+
                                         </div>
-                                
-                                        <a href="" class="room-book-btn">
-                                            Book Now
-                                        </a>
                                     </div>
+
                                 </div>
-                            </div>
-                        @endforeach
+                            @endforeach
+
+                        </div>
+
+                        @if ($countries->count() > 3)
+                            <div class="swiper-pagination room-pagination"></div>
+                        @endif
+
                     </div>
+
                 </div>
             </div>
         </div>
     </section>
     <!-- =========================================
-             OUR FACILITIES SECTION
-        ========================================= -->
+                     OUR FACILITIES SECTION
+                ========================================= -->
 
     <section class="facilities-section">
 
@@ -629,8 +657,8 @@
     </section>
     <!-- Food Menu Section End -->
     <!-- =========================================
-             EXPLORE AROUND US
-        ========================================= -->
+                     EXPLORE AROUND US
+                ========================================= -->
 
     <section class="explore-section">
 
@@ -844,8 +872,8 @@
     {{-- testimonail section --}}
 
     <!-- =========================================
-             TESTIMONIAL + OUR STORY SECTION
-        ========================================= -->
+                     TESTIMONIAL + OUR STORY SECTION
+                ========================================= -->
 
     <section class="testimonial-story-section">
 
@@ -865,75 +893,74 @@
 
             <div class="row g-4 align-items-stretch">
                 <!-- =====================================
-                         TESTIMONIAL
-                    ====================================== -->
-                    <div class="col-lg-4">
-                    
-                        <div class="swiper testimonialSwiper">
-                    
-                            <div class="swiper-wrapper">
-                    
-                                @foreach ($testimonials as $testimonial)
-                                    <div class="swiper-slide">
-                    
-                                        <div class="testimonial-card">
-                    
-                                            <div class="testimonial-content">
-                    
-                                                <p class="testimonial-text">
-                                                    {!! $testimonial->description !!}
-                                                </p>
-                    
-                                                <div class="testimonial-bottom">
-                    
-                                                    <div class="guest-info">
-                    
-                                                        <img src="{{ asset($testimonial->image) }}"
-                                                            alt="{{ $testimonial->name }}"
-                                                            class="guest-avatar">
-                    
-                                                        <div>
-                                                            <h6>{{ $testimonial->name }}</h6>
-                    
-                                                            <span>{{ $testimonial->position }}</span>
-                    
-                                                            <div class="guest-stars">
-                                                                ★ ★ ★ ★ ★
-                                                            </div>
+                                 TESTIMONIAL
+                            ====================================== -->
+                <div class="col-lg-4">
+
+                    <div class="swiper testimonialSwiper">
+
+                        <div class="swiper-wrapper">
+
+                            @foreach ($testimonials as $testimonial)
+                                <div class="swiper-slide">
+
+                                    <div class="testimonial-card">
+
+                                        <div class="testimonial-content">
+
+                                            <p class="testimonial-text">
+                                                {!! $testimonial->description !!}
+                                            </p>
+
+                                            <div class="testimonial-bottom">
+
+                                                <div class="guest-info">
+
+                                                    <img src="{{ asset($testimonial->image) }}"
+                                                        alt="{{ $testimonial->name }}" class="guest-avatar">
+
+                                                    <div>
+                                                        <h6>{{ $testimonial->name }}</h6>
+
+                                                        <span>{{ $testimonial->position }}</span>
+
+                                                        <div class="guest-stars">
+                                                            ★ ★ ★ ★ ★
                                                         </div>
-                    
                                                     </div>
-                    
+
                                                 </div>
-                    
+
                                             </div>
-                    
+
                                         </div>
-                    
+
                                     </div>
-                                @endforeach
-                    
-                            </div>
-                    
-                            <!-- Navigation arrows -->
-                            <div class="testimonial-arrows">
-                    
-                                <button type="button" class="testimonial-prev">
-                                    <i class="ri-arrow-left-line"></i>
-                                </button>
-                    
-                                <button type="button" class="testimonial-next">
-                                    <i class="ri-arrow-right-line"></i>
-                                </button>
-                    
-                            </div>
-                    
+
+                                </div>
+                            @endforeach
+
                         </div>
-                    
+
+                        <!-- Navigation arrows -->
+                        <div class="testimonial-arrows">
+
+                            <button type="button" class="testimonial-prev">
+                                <i class="ri-arrow-left-line"></i>
+                            </button>
+
+                            <button type="button" class="testimonial-next">
+                                <i class="ri-arrow-right-line"></i>
+                            </button>
+
+                        </div>
+
                     </div>
+
+                </div>
                 <!-- =====================================
-                         HAPPY GUESTS IMAGE
-                    ====================================== -->
+                                 HAPPY GUESTS IMAGE
+                            ====================================== -->
                 <div class="col-lg-4">
                     <div class="happy-guests-image">
 
@@ -941,8 +968,8 @@
                     </div>
                 </div>
                 <!-- =====================================
-                         OUR STORY
-                    ====================================== -->
+                                 OUR STORY
+                            ====================================== -->
                 <div class="col-lg-4">
 
                     <div class="our-story-card">
@@ -997,6 +1024,80 @@
             </div>
         </div>
     </section>
+    <section class="py-4">
+        <div class="container">
+            <div class="section-heading">
+
+                <span class="section-line"></span>
+
+                <h2>Stay in Comfort</h2>
+
+                <p>Your comfort is our priority.</p>
+
+            </div>
+            <div class="row g-4 mt-4">
+
+                @forelse($blogs as $blog)
+                    <div class="col-lg-4 col-md-6">
+
+                        <article class="blog-card">
+
+                            <div class="blog-card-image">
+
+                                <img src="{{ asset($blog->image) }}" alt="{{ $blog->title }}">
+
+                                {{-- <span class="blog-category">
+                                    {{ $blog->category }}
+                                </span> --}}
+
+                            </div>
+
+                            <div class="blog-card-content">
+
+                                <div class="blog-card-meta">
+
+                                    <span>
+                                        <i class="ri-calendar-line"></i>
+                                        {{ $blog->created_at->format('M d, Y') }}
+                                    </span>
+
+                                    <span>
+                                        <i class="ri-time-line"></i>
+                                        {{ $blog->read_time ?? '5' }} min read
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    {{ $blog->title }}
+                                </h3>
+
+                                <p>
+                                    {{ Str::limit(strip_tags($blog->short_description), 120) }}
+                                </p>
+
+                                <a href="" class="blog-card-link">
+
+                                    Read Article
+                                    <i class="ri-arrow-right-line"></i>
+
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
+
+                @empty
+
+                    <div class="col-12 text-center">
+                        <p>No blogs available at the moment.</p>
+                    </div>
+                @endforelse
+
+            </div>
+
+        </div>
+    </section>
     <script>
         var testimonialSwiper = new Swiper(".testimonialSwiper", {
             loop: true,
@@ -1013,5 +1114,38 @@
 
         });
     </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+const roomSwiper = new Swiper('.hotelRoomSwiper', {
+
+    slidesPerView: 1,
+    spaceBetween: 20,
+
+    breakpoints: {
+        576: {
+            slidesPerView: 2
+        },
+
+        992: {
+            slidesPerView: 3
+        }
+    },
+    autoplay: {
+            delay: 3000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+        },
+    pagination: {
+        el: '.room-pagination',
+        clickable: true,
+        dynamicBullets: false,
+    },
+    watchOverflow: true,
+    speed: 700,
+});
+
+});
+  </script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 @endsection
