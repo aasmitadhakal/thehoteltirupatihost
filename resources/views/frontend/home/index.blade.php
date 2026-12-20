@@ -214,7 +214,7 @@
                     <div class="about-image-wrapper">
 
                         <div class="about-image">
-                            <img src="{{ asset($about_us->image_1) }}" alt="{{ $about_us->title ?? 'About Us' }}">
+                            <img src="{{ asset($about_us->image_1 ?? 'frontend/assets/image/main.jpg') }}" alt="{{ $about_us->title ?? 'About Us' }}">
                         </div>
 
                         {{-- Small handwritten text --}}
@@ -240,7 +240,7 @@
                         </h2>
                         {{-- Description --}}
                         <div class="about-description">
-                            {{ $about_us->short_description }}
+                            {{ $about_us->short_description ?? '' }}
                         </div>
                         {{-- ================= FEATURES ================= --}}
                         <div class="about-features">
@@ -412,7 +412,7 @@
 
                     <div class="facilities-image">
 
-                        <img src="{{ asset($facilities->image_1) }}" alt="Hotel Facilities">
+                        <img src="{{ asset($facilities->image_1 ?? 'frontend/assets/image/main.jpg') }}" alt="Hotel Facilities">
 
                     </div>
 
@@ -437,7 +437,7 @@
 
 
                         <p class="facilities-description">
-                            {!! $facilities->description !!}
+                            {!! $facilities->description ?? '' !!}
                         </p>
 
                     </div>
@@ -683,7 +683,7 @@
                             {{ $explore_around->short_description ?? 'A Place of Comfort and Good Food' }}
                         </h2>
                         <p>
-                            {!! $explore_around->description !!}
+                            {!! $explore_around->description ?? '' !!}
                         </p>
                         <a href="#" class="hotel-orange-btn">
                             View Nearby Attractions
@@ -695,7 +695,7 @@
                 <div class="col-lg-4">
 
                     <div class="explore-image">
-                        <img src="{{ asset($explore_around->image_1) }}" alt="Explore Around Us">
+                        <img src="{{ asset($explore_around->image_1 ?? 'frontend/assets/image/main.jpg') }}" alt="Explore Around Us">
                         <div class="explore-caption">
                             Explore the Beauty Around Us ♡
                         </div>
@@ -991,7 +991,7 @@
 
 
                             <p>
-                                {!! $history->description !!}
+                                {!! $history->description ?? '' !!}
                             </p>
 
 
@@ -1010,7 +1010,7 @@
 
                         <div class="story-image">
 
-                            <img src="{{ asset($history->image_1) }}" alt="Our Story">
+                            <img src="{{ asset($history->image_1 ?? 'frontend/assets/image/main.jpg') }}" alt="Our Story">
 
                             <div class="story-image-caption">
                                 The journey continues... ♡
@@ -1147,5 +1147,4 @@ const roomSwiper = new Swiper('.hotelRoomSwiper', {
 
 });
   </script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 @endsection

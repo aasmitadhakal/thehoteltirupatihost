@@ -5,7 +5,7 @@
                 <div class="row">
                     <div class="col-lg-4 d-flex gap-4 align-items-center justify-content-center ">
                         <div class="d-flex align-items-center justify-content-center"><img
-                                src="{{ $settings['site_footer_logo'] ? asset($settings['site_footer_logo']) : asset('frontend/assets/images/logo.png') }}"
+                                src="{{ ($settings['site_footer_logo'] ?? null) ? asset($settings['site_footer_logo']) : asset('frontend/assets/images/logo.png') }}"
                                 class="fotter-img " alt="logo"></div>
                     </div>
                     <div class="col-lg-4 d-flex gap-4 align-items-center justify-content-center">
@@ -32,7 +32,7 @@
                     <div class="col-lg-3 col-sm-6 mb-3 ">
                         <div>
                             <div class="site-descrption  fotter-css py-2">
-                                <p class="">{{ $settings['site_information'] }}</p>
+                                <p class="">{{ $settings['site_information'] ?? '' }}</p>
                                 <div class="d-flex gap-2 py-1 f-text "><i class="ri-map-pin-line icons-css"></i>
                                     <p> {{ $settings['site_location'] ?? 'Kathmandu,Nepal' }}</p>
                                 </div>

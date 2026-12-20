@@ -43,23 +43,23 @@ class FrontendController extends Controller
         $popup = Popup::where('status', 1)->get();
 
         $home_country = Settings::where('key', 'home_countries')->first();
-        $countryIds = explode(',', $home_country->value);
+        $countryIds = $home_country ? explode(',', $home_country->value) : [];
         $countries = Country::whereIn('id', $countryIds)->where('status', 1)->get();
 
         $home_service = Settings::where('key', 'home_services')->first();
-        $serviceIds = explode(',', $home_service->value);
+        $serviceIds = $home_service ? explode(',', $home_service->value) : [];
         $services = Service::whereIn('id', $serviceIds)->where('status', 1)->get();
 
         $home_course = Settings::where('key', 'home_courses')->first();
-        $courseIds = explode(',', $home_course->value);
+        $courseIds = $home_course ? explode(',', $home_course->value) : [];
         $courses = Course::whereIn('id', $courseIds)->where('status', 1)->get();
 
         $home_testimonial = Settings::where('key', 'home_testioninals')->first();
-        $testimonialIds = explode(',', $home_testimonial->value);
+        $testimonialIds = $home_testimonial ? explode(',', $home_testimonial->value) : [];
         $testimonials = Testimonial::whereIn('id', $testimonialIds)->where('status', 1)->get();
 
         $home_blog = Settings::where('key', 'home_blogs')->first();
-        $blogIds = explode(',', $home_blog->value);
+        $blogIds = $home_blog ? explode(',', $home_blog->value) : [];
         $blogs = Blog::whereIn('id', $blogIds)->where('status', 1)->get();
         $universities = University::where('status', 1)->oldest("order")->get();
 

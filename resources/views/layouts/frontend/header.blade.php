@@ -7,7 +7,7 @@
         {{-- {{$setting}} --}}
         <div class="container nav-text ">
             <a class="navbar-brand nav-logo nav-img " id="nav-logo" href="/"><img class=""
-                    src="{{ $settings['site_main_logo'] ? asset($settings['site_main_logo']) : asset('frontend/assets/image/logo.png') }}"
+                    src="{{ ($settings['site_main_logo'] ?? null) ? asset($settings['site_main_logo']) : asset('frontend/assets/image/logo.png') }}"
                     alt="logo"></a>
             {{-- <a class="navbar-brand nav-logo nav-img" id="nav-logo" href=""><img
                     src="{{ asset('frontend/assets/images/logo.png') }}" alt="logo"></a> --}}

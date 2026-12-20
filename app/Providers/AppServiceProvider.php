@@ -9,6 +9,7 @@ use App\Models\Service;
 use App\Models\Settings;
 use App\Models\Social;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -26,27 +27,42 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        $settings = Settings::pluck('value', 'key');
+        $settings = Schema::hasTable('settings') ? Settings::pluck('value', 'key') : collect();
         View::share('settings', $settings);
 
-        $socials = Social::where('status', 1)->orderBy('order')->get() ?? [];
+        $socials = Schema::hasTable('socials')
+            ? Social::where('status', 1)->orderBy('order')->get()
+            : collect();
         View::share('socials', $socials);
 
-        $header_services = Service::where('status', 1)->orderBy('order')->get() ?? [];
+        $header_services = Schema::hasTable('services')
+            ? Service::where('status', 1)->orderBy('order')->get()
+            : collect();
         View::Share('header_services', $header_services);
-        $footer_countries = Country::where('status', 1)->orderBy('order')->get() ?? [];
+
+        $footer_countries = Schema::hasTable('countries')
+            ? Country::where('status', 1)->orderBy('order')->get()
+            : collect();
         View::Share('footer_countries', $footer_countries);
         
-        $footer_countries_1 = Country::where('status', 1)->orderBy('order')->limit(5)->get() ?? [];
+        $footer_countries_1 = Schema::hasTable('countries')
+            ? Country::where('status', 1)->orderBy('order')->limit(5)->get()
+            : collect();
         View::Share('footer_countries_1', $footer_countries_1);
 
-        $footer_course = Course::where('status', 1)->orderBy('order')->limit(5)->get() ?? [];
+        $footer_course = Schema::hasTable('courses')
+            ? Course::where('status', 1)->orderBy('order')->limit(5)->get()
+            : collect();
         View::Share('footer_course', $footer_course);
 
-        $footer_services = Service::where('status', 1)->orderBy('order')->limit(5)->get() ?? [];
+        $footer_services = Schema::hasTable('services')
+            ? Service::where('status', 1)->orderBy('order')->limit(5)->get()
+            : collect();
         View::Share('footer_services', $footer_services);
 
-        $footerpartner = Member::where('status', 1)->orderBy('order')->limit(5)->get() ?? [];
+        $footerpartner = Schema::hasTable('members')
+            ? Member::where('status', 1)->orderBy('order')->limit(5)->get()
+            : collect();
         View::Share('footerpartner', $footerpartner);
 
         Paginator::useBootstrapFive();
