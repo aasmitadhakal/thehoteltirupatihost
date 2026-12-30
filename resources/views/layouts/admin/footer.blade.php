@@ -12,7 +12,7 @@
         <div class="mb-2 mb-md-0">
             <p>
                 Powered by
-                <a href="https://paradiseit.com.np/" target="_blank"> Paradise Info Tech</a>
+                <a href="#" target="_blank"> Asmita Dhakal</a>
             </p>
         </div>
 

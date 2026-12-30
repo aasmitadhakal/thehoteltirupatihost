@@ -116,80 +116,80 @@
                 </p>
             </div>
 
-            <div class="row g-4 mt-4">
+           
+<div class="row g-4 mt-4">
 
-                @foreach ($rooms as $room)
-                    <div class="col-lg-4 col-md-6">
+    @foreach ($rooms as $room)
+        <div class="col-lg-4 col-md-6">
 
-                        <div class="hotel-room-card">
+            <a href="{{ route('frontend.roomsingle', $room->slug) }}"
+               class="hotel-room-link">
 
-                            <div class="room-card-image">
+                <div class="hotel-room-card">
 
-                                <img src="{{ asset($room->image) }}" alt="{{ $room->title }}">
+                    <div class="room-card-image">
 
-                                <span class="room-type-badge">
-                                    {{ $room->field1 }}
-                                </span>
+                        <img src="{{ asset($room->image) }}"
+                             alt="{{ $room->title }}">
 
+                        <span class="room-type-badge">
+                            {{ $room->field1 }}
+                        </span>
+
+                    </div>
+
+                    <div class="room-card-content">
+
+                        <h3>{{ $room->title }}</h3>
+
+                        <p class="room-short-description line-clamp-3">
+                            {{ $room->short_description }}
+                        </p>
+
+                        <div class="room-details">
+
+                            <span>
+                                <i class="ri-user-line"></i>
+                                {{ $room->capacity }} Guests
+                            </span>
+
+                            <span>
+                                <i class="ri-hotel-bed-line"></i>
+                                {{ $room->beds }} Beds
+                            </span>
+
+                            <span>
+                                <i class="ri-snowflake-line"></i>
+                                {{ $room->field2 }}
+                            </span>
+
+                        </div>
+
+                        <div class="room-card-bottom">
+
+                            <div class="room-price">
+                                <strong>Nrs {{ $room->price }}</strong>
+                                <span>/ night</span>
                             </div>
 
-                            <div class="room-card-content">
-
-                                <h3>{{ $room->title }}</h3>
-
-                                <p class="room-short-description line-clamp-3">
-                                    {{ $room->short_description }}
-                                </p>
-
-                                <div class="room-details">
-
-                                    <span>
-                                        <i class="ri-user-line"></i>
-                                        {{ $room->capacity }} Guests
-                                    </span>
-
-                                    <span>
-                                        <i class="ri-hotel-bed-line"></i>
-                                        {{ $room->beds }} Beds
-                                    </span>
-
-                                    <span>
-                                        <i class="ri-snowflake-line"></i>
-                                        {{ $room->field2 }}
-                                    </span>
-
-                                </div>
-
-                                <div class="room-card-bottom">
-
-                                    <div class="room-price">
-
-                                        <strong>
-                                            Nrs{{ $room->price }}
-                                        </strong>
-
-                                        <span>/ night</span>
-
-                                    </div>
-
-                                    <a href="{{ url('room-details/' . $room->slug) }}" class="room-book-btn">
-
-                                        Book Now
-
-                                        <i class="ri-arrow-right-line"></i>
-
-                                    </a>
-
-                                </div>
-
-                            </div>
+                            <span class="room-book-btn">
+                                View Details
+                                <i class="ri-arrow-right-line"></i>
+                            </span>
 
                         </div>
 
                     </div>
-                @endforeach
 
-            </div>
+                </div>
+
+            </a>
+
+        </div>
+    @endforeach
+
+</div>
+
     </section>
     {{-- =========================================
      ROOM FACILITIES

@@ -11,87 +11,156 @@
     @endsection
 @extends('layouts.frontend.master')
 @section('content')
-<section class="about-banner">
-    @if(!empty($blog_page->banner_image))
-        <img src="{{ asset($blog_page->banner_image) }}" alt="{{ $blog_page->title ?? 'Blog Background' }}">
-    @else
-        <img src="{{ asset('frontend/assets/image/japan.jpg') }}" alt="Default Background">
-    @endif
 
-    <div class="banner-content">
-        <div class="banner-content-inner">
-            <h1>{{ $blog_page->title ?? 'Blog' }}</h1>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center">
-                    <li class="breadcrumb-item"><a href="{{ route('frontend.home') }}">Home</a></li>
-                    <li class="breadcrumb-item"><a href="{{ route('frontend.blog') }}">{{ $blog_page->title ?? 'Blog' }}</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ $blogsingle->title ?? 'Blog Detail' }}</li>
-                </ol>
-            </nav>
+<section class="about-page-hero"
+    style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
+
+    <div class="container">
+
+        <div class="blog-hero-content">
+
+            <div class="blog-small-title">
+                <span></span>
+                <p>Our Blog</p>
+            </div>
+
+            <h1>
+               {{-- {{}} --}}
+            </h1>
+
+            <p>
+                Discover travel inspiration, local attractions,
+                food experiences and stories from The Hotel Tirupati.
+            </p>
+
+            <div class="blog-breadcrumb">
+
+                <a href="{{ url('/') }}">
+                    Home
+                </a>
+
+                <i class="ri-arrow-right-line"></i>
+
+                <span>
+                    Blog
+                </span>
+
+            </div>
+
         </div>
+
     </div>
+
 </section>
-<section class="py-5">
-	<div class="container">
+
+
+<section class="blog-detail-section">
+    <div class="container blog-detail-wrapper">
         <div class="row">
+
+            {{-- Main Blog Content --}}
             <div class="col-lg-8">
-                <div class="blog-single-content">
-                    <img src="{{asset($blogsingle->image)}}" alt="">
-                 <div class="single-detail py-3">
-                    <h6 class="py-2">{{$blogsingle->title}}</h6>
-                    {!! $blogsingle->description!!}
-                 </div>
+
+                {{-- Blog Image --}}
+                @if($blogsingle->image)
+                    <img
+                        src="{{ asset($blogsingle->image) }}"
+                        alt="{{ $blogsingle->title }}"
+                        class="blog-main-image">
+                @endif
+
+                {{-- Blog Meta --}}
+                <div class="blog-meta">
+                    <span>
+                        <i class="fa fa-calendar"></i>
+                        {{ $blogsingle->created_at->format('F d, Y') }}
+                    </span>
+
+                    <span>
+                        <i class="fa fa-eye"></i>
+                        {{ number_format($blogsingle->views) }} Views
+                    </span>
                 </div>
-            </div>
-            <div class="col-lg-4">
-                <div class="recent-posts sticky-sidebar">
-                    <h4 class="mb-4">Recent Posts</h4>
-                    @foreach ($blogs as $recent)
-                        <div class="card mb-3 border-0 shadow-sm recent-post-card">
-                            <div class="row g-0">
-                                <div class="col-4">
-                                    <img src="{{ asset($recent->image) }}" 
-                                         class="img-fluid rounded-start" 
-                                         alt="{{ $recent->title }}">
-                                </div>
-                                <div class="col-8">
-                                    <div class="card-body p-2">
-                                        <small class="text-muted d-block mb-1">
-                                            <i class="ri-calendar-line"></i> 
-                                            {{ \Carbon\Carbon::parse($recent->created_at)->format('M d, Y') }}
-                                        </small>
-                                        <h6 class="card-title mb-1 line-clamp-2">
-                                            <a href="{{ route('frontend.blogsingle', $recent->slug) }}" class="text-dark text-decoration-none">
-                                                {{ $recent->title }}
-                                            </a>
-                                        </h6>
-                                        <a class="stretched-link" href="{{ route('frontend.blogsingle', $recent->slug) }}"></a>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                    <div class="advetisement-card">
-                        <img src="{{ asset('frontend/assets/image/contact11.jpg') }}" alt="Advertisement" class="ad-bg-img">
-                        <div class="ad-content">
-                            <h3 class="mb-2">Your Journey Starts with a Conversation.</h3>
-                            <p class="mb-2"> Contact us today!</p>
-                            
-                            <div class="social-icons-blog">
-                                @foreach ($socials as $item)
-                                    <a href="{{ $item->link }}" target="_blank"><i class="{{ $item->icon }}"></i></a>
-                                    {{-- <a href="#"><i class="fab fa-twitter"></i></a>
-                                <a href="#"><i class="fab fa-instagram"></i></a>
-                                <a href="#"><i class="fab fa-linkedin-in"></i></a> --}}
-                                @endforeach
-                               
-                            </div>
-                            <a href="{{route('frontend.contact')}}" class="btn btn1">Contact us</a>
-                        </div>
+
+                {{-- Blog Title --}}
+                <h1 class="blog-detail-title">
+                    {{ $blogsingle->title }}
+                </h1>
+
+                {{-- Short Description --}}
+                @if($blogsingle->short_description)
+                    <div class="blog-short-description">
+                        {{ $blogsingle->short_description }}
                     </div>
+                @endif
+
+                {{-- Full Blog Description --}}
+                <div class="blog-content">
+                    {!! $blogsingle->description !!}
+                </div>
+
+                {{-- Back to Blog --}}
+                <a href="{{ route('frontend.blog') }}" class="blog-back-btn">
+                    <i class="fa fa-arrow-left"></i>
+                    Back to Blogs
+                </a>
+
+            </div>
+
+
+            {{-- Sidebar --}}
+            <div class="col-lg-4">
+                <div class="blog-sidebar">
+
+                    <h4 class="blog-sidebar-title">
+                        Recent Articles
+                    </h4>
+
+                    @forelse($blogs as $blog)
+                        <div class="recent-blog-item">
+
+                            <a href="{{ route('frontend.blogsingle', $blog->slug) }}">
+                                <img
+                                    src="{{ asset($blog->image) }}"
+                                    alt="{{ $blog->title }}">
+                            </a>
+
+                            <div>
+                                <h6>
+                                    <a href="{{ route('frontend.blogsingle', $blog->slug) }}">
+                                        {{ Str::limit($blog->title, 55) }}
+                                    </a>
+                                </h6>
+
+                                <small>
+                                    <i class="fa fa-calendar"></i>
+                                    {{ $blog->created_at->format('M d, Y') }}
+                                </small>
+                            </div>
+
+                        </div>
+                    @empty
+                        <p>No other articles available.</p>
+                    @endforelse
+
                 </div>
             </div>
+
         </div>
     </div>
 </section>
+
 @endsection

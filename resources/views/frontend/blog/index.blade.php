@@ -219,12 +219,9 @@
                                 {{ Str::limit(strip_tags($blog->short_description), 120) }}
                             </p>
         
-                            <a href=""
-                               class="blog-card-link">
-        
+                            <a href="{{ route('frontend.blogsingle', $blog->slug) }}" class="blog-card-link">
                                 Read Article
                                 <i class="ri-arrow-right-line"></i>
-        
                             </a>
                         </div>
                     </article>

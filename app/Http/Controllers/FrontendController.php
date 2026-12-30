@@ -116,10 +116,9 @@ class FrontendController extends Controller
     function roomsingle($slug)
     {
         $room_page = Page::where('status', 1)->where('slug', 'room')->first();
-        // $roomsingle = room::where('slug', $slug)->where('status', 1)->first();
+        $roomsingle = Country::where('slug', $slug)->where('status', 1)->first();
         $rooms = Country::where('status', 1)->oldest("order")->get();
-
-        return view('frontend.room.show', compact('room_page', 'rooms'));
+        return view('frontend.room.show', compact('room_page', 'rooms','roomsingle'));
     }
     public function menu()
     {
@@ -217,7 +216,6 @@ class FrontendController extends Controller
         $blog_page = Page::where('status', 1)->where('slug', 'blog')->first();
         $abroadstudies = Country::where('status', 1)->limit(3)->oldest("order")->get();
         $blogsingle = Blog::where('slug', $slug)->where('status', 1)->first();
-
         if ($blogsingle) {
             $blogsingle->views += 1;
             $blogsingle->save();
