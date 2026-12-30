@@ -398,8 +398,8 @@
         </div>
     </section>
     <!-- =========================================
-                     OUR FACILITIES SECTION
-                ========================================= -->
+                         OUR FACILITIES SECTION
+                    ========================================= -->
 
     <section class="facilities-section">
 
@@ -558,98 +558,45 @@
     {{-- menusection --}}
     <!-- Food Menu Section Start -->
     <section class="food-menu-section">
-
         <div class="container-fluid px-0">
-
             <div class="food-menu-wrapper">
-
                 <!-- Left Image -->
                 <div class="food-menu-image">
                     <img src="{{ asset('frontend/assets/image/food-menu-background.jpg') }}" alt="Food Menu">
                 </div>
                 <!-- Content -->
                 <div class="food-menu-content">
-
                     <!-- Text -->
                     <div class="food-menu-text">
-
                         <div class="food-menu-label">
                             <span>Food Menu</span>
                         </div>
-
                         <h2>Taste the Best</h2>
-
                         <p>
                             We serve a variety of fresh, local and continental dishes.
                             From traditional Nepali meals to your favorite international
                             cuisine, our food is made with love and the finest ingredients.
                         </p>
-
-                        <a href="#" class="food-menu-btn">
+                        <a href="{{ route('frontend.menu') }}" class="food-menu-btn">
                             View Full Menu
                             <i class="bi bi-arrow-right"></i>
                         </a>
-
                     </div>
-
-
-                    <!-- Food Categories -->
+                    <!-- Dynamic Food Categories -->
                     <div class="food-categories">
-
-                        <!-- Nepali -->
-                        <div class="food-category">
-
-                            <div class="food-category-img">
-                                <img src="assets/images/nepali-food.jpg" alt="Nepali Food">
+                        @forelse ($menus as $menu)
+                            <div class="food-category">
+                                <div class="food-category-img">
+                                    <img src="{{ asset($menu->image) }}" alt="{{ $menu->title }}">
+                                </div>
+                                <h5>{{ $menu->title }}</h5>
+                                <p>
+                                    {{ $menu->short_description }}
+                                </p>
                             </div>
-
-                            <h5>Nepali</h5>
-
-                            <p>
-                                Traditional & Authentic
-                            </p>
-
-                        </div>
-
-
-                        <!-- Continental -->
-                        <div class="food-category">
-
-                            <div class="food-category-img">
-                                <img src="assets/images/continental.jpg" alt="Continental Food">
-                            </div>
-
-                            <h5>Continental</h5>
-
-                            <p>
-                                Fresh, Pure & Delicious
-                            </p>
-
-                        </div>
-
-
-                        <!-- Local Special -->
-                        <div class="food-category">
-
-                            <div class="food-category-img">
-                                <img src="assets/images/local-food.jpg" alt="Local Special">
-                            </div>
-                            <h5>Local Special</h5>
-                            <p>
-                                Famous Local Dishes
-                            </p>
-                        </div>
-                        <!-- Beverages -->
-                        <div class="food-category">
-
-                            <div class="food-category-img">
-                                <img src="assets/images/beverages.jpg" alt="Beverages">
-                            </div>
-                            <h5>Beverages</h5>
-                            <p>
-                                Tea, Coffee & More
-                            </p>
-                        </div>
+                        @empty
+                            <p>No food categories available.</p>
+                        @endforelse
                     </div>
                 </div>
             </div>
@@ -657,27 +604,17 @@
     </section>
     <!-- Food Menu Section End -->
     <!-- =========================================
-                     EXPLORE AROUND US
-                ========================================= -->
-
+                         EXPLORE AROUND US
+                    ========================================= -->
     <section class="explore-section">
-
         <div class="container">
-
             <div class="row align-items-center g-5">
-
-
                 <!-- Content -->
                 <div class="col-lg-5">
-
                     <div class="explore-content">
-
                         <div class="section-small-title">
-
                             <span></span>
-
                             <p> {{ $explore_around->title ?? 'A Place of Comfort and Good Food' }}</p>
-
                         </div>
                         <h2>
                             {{ $explore_around->short_description ?? 'A Place of Comfort and Good Food' }}
@@ -872,8 +809,8 @@
     {{-- testimonail section --}}
 
     <!-- =========================================
-                     TESTIMONIAL + OUR STORY SECTION
-                ========================================= -->
+                         TESTIMONIAL + OUR STORY SECTION
+                    ========================================= -->
 
     <section class="testimonial-story-section">
 
@@ -893,8 +830,8 @@
 
             <div class="row g-4 align-items-stretch">
                 <!-- =====================================
-                                 TESTIMONIAL
-                            ====================================== -->
+                                     TESTIMONIAL
+                                ====================================== -->
                 <div class="col-lg-4">
 
                     <div class="swiper testimonialSwiper">
@@ -959,8 +896,8 @@
 
                 </div>
                 <!-- =====================================
-                                 HAPPY GUESTS IMAGE
-                            ====================================== -->
+                                     HAPPY GUESTS IMAGE
+                                ====================================== -->
                 <div class="col-lg-4">
                     <div class="happy-guests-image">
 
@@ -968,8 +905,8 @@
                     </div>
                 </div>
                 <!-- =====================================
-                                 OUR STORY
-                            ====================================== -->
+                                     OUR STORY
+                                ====================================== -->
                 <div class="col-lg-4">
 
                     <div class="our-story-card">
@@ -1114,38 +1051,38 @@
 
         });
     </script>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
 
-const roomSwiper = new Swiper('.hotelRoomSwiper', {
+            const roomSwiper = new Swiper('.hotelRoomSwiper', {
 
-    slidesPerView: 1,
-    spaceBetween: 20,
+                slidesPerView: 1,
+                spaceBetween: 20,
 
-    breakpoints: {
-        576: {
-            slidesPerView: 2
-        },
+                breakpoints: {
+                    576: {
+                        slidesPerView: 2
+                    },
 
-        992: {
-            slidesPerView: 3
-        }
-    },
-    autoplay: {
-            delay: 3000,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-        },
-    pagination: {
-        el: '.room-pagination',
-        clickable: true,
-        dynamicBullets: false,
-    },
-    watchOverflow: true,
-    speed: 700,
-});
+                    992: {
+                        slidesPerView: 3
+                    }
+                },
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true,
+                },
+                pagination: {
+                    el: '.room-pagination',
+                    clickable: true,
+                    dynamicBullets: false,
+                },
+                watchOverflow: true,
+                speed: 700,
+            });
 
-});
-  </script>
+        });
+    </script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 @endsection

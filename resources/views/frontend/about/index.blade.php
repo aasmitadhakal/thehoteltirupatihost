@@ -426,7 +426,7 @@
 
             <div class="about-cta-buttons">
 
-                <a href=""
+                <a href="{{route('frontend.room')}}"
                    class="about-orange-btn">
                     Explore Rooms
                     <i class="ri-arrow-right-line"></i>

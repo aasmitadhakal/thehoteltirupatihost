@@ -10,44 +10,114 @@
     ])
 @endsection
 @extends('layouts.frontend.master')
+
+@section('title', 'Our Team | The Hotel Tirupati')
+
 @section('content')
-<section class="about-banner">
-    @if(!empty($team_page->banner_image))
-        <img src="{{ asset( $team_page->banner_image) }}" alt="{{ $team_page->title ?? 'About Us Background' }}">
-    @else
-        <img src="{{ asset('frontend/assets/image/japan.jpg') }}" alt="Default Background">
-    @endif
-    <div class="banner-content">
-        <div class="banner-content-inner">
-            <h1>{{ $team_page->title ?? 'About Us' }}</h1>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center">
-                    <li class="breadcrumb-item"><a href="{{ route('frontend.home') }}">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ $team_page->title ?? 'About Us' }}</li>
-                </ol>
-            </nav>
-        </div>
-    </div>
-</section>
-    <section class="py-5">
+
+    <!-- Page Banner -->
+    <section class="about-page-hero"
+        style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
+
         <div class="container">
-            <div class="row">
-                @foreach ($teams as $team)
-                    <div class="col-lg-4 py-3">
-                        <div class="team-card">
-                            <div class="accent-bar" aria-hidden="true"></div>
-                            <div class="d-flex align-items-start gap-3">
-                                <img class="team-avatar" src="{{ asset($team->image) }}" alt="{{ $team->name }}">
-                                <div class="flex-fill">
-                                    <div class="team-name mb-0">{{ $team->name }}</div>
-                                    <div class="team-role">{{ $team->position }}</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
+
+            <div class="about-hero-content">
+
+                <div class="about-small-title">
+                    <span></span>
+                    <p>The People Behind Our Hospitality</p>
+                </div>
+
+                <h1>
+                    A Place of Comfort,
+                    <span>Warmth & Hospitality</span>
+                </h1>
+
+                <p>
+                    Welcome to The Hotel Tirupati, where comfortable stays,
+                    delicious food and warm Nepali hospitality come together
+                    to create memorable experiences.
+                </p>
+
+                <div class="about-breadcrumb">
+                    <a href="{{ url('/') }}">Home</a>
+                    <i class="ri-arrow-right-line"></i>
+                    <span>Our Team</span>
+                </div>
+
             </div>
+
         </div>
 
+    </section>
+
+
+    <!-- Our Team Section -->
+    <section class="team-section section-padding">
+        <div class="container">
+
+            <div class="section-heading text-center">
+                <span class="sub-title">OUR PEOPLE</span>
+
+                <h2>Meet the Team Behind Your Experience</h2>
+
+                <p>
+                    At The Hotel Tirupati, our team is the heart of everything
+                    we do. From welcoming you at the reception to preparing
+                    delicious meals and ensuring your comfort, every member
+                    is dedicated to making your stay memorable.
+                </p>
+            </div>
+            <!-- Team Cards -->
+            <div class="row g-4 justify-content-center">
+                @forelse ($teams as $team)
+                    <div class="col-lg-3 col-md-6">
+                        <div class="team-card">
+
+                            <div class="team-image">
+                                <img src="{{ asset($team->image) }}" alt="{{ $team->name }}">
+
+                                <div class="team-social">
+                                    @if ($team->facebook)
+                                        <a href="{{ $team->facebook }}" target="_blank">
+                                            <i class="bi bi-facebook"></i>
+                                        </a>
+                                    @endif
+
+                                    @if ($team->instagram)
+                                        <a href="{{ $team->instagram }}" target="_blank">
+                                            <i class="bi bi-instagram"></i>
+                                        </a>
+                                    @endif
+                                </div>
+                            </div>
+
+                            <div class="team-info">
+                                <h4>{{ $team->name }}</h4>
+                                <span>{{ $team->position }}</span>
+                            </div>
+
+                        </div>
+                    </div>
+                @empty
+                    <div class="col-12 text-center">
+                        <p>No team members available at the moment.</p>
+                    </div>
+                @endforelse
+            </div>
+        </div>
     </section>
 @endsection

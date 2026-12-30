@@ -62,17 +62,16 @@ class FrontendController extends Controller
         $blogIds = explode(',', $home_blog->value);
         $blogs = Blog::whereIn('id', $blogIds)->where('status', 1)->get();
         $universities = University::where('status', 1)->oldest("order")->get();
-
         $abroadstudies = Country::where('status', 1)->oldest("order")->get();
-
         $facilities = Page::where('status', 1)->where('slug', 'facilities')->first();
         $faq_page = Page::where('status', 1)->where('slug', 'faq')->first();
         $members = Member::where('status', 1)->oldest("order")->get();
         $explore_around = Page::where('status', 1)->where('slug', 'explore-around')->first();
         $history = Page::where('status', 1)->where('slug', 'history')->first();
+        $menus = Menu::where('status', 1)  ->orderBy('order', 'asc') ->take(4) ->get();
         return view('frontend.home.index', compact('sliders', 'facilities', 'history', 'explore_around', 
         'popup', 'faq_page',  'faq', 'abroadstudies', 'universities', 'courses', 'countries', 'blogs', 
-        'services', 'about_us', 'why_choose_us', 'teams', 'testimonials', 'members'));
+        'services', 'about_us', 'why_choose_us', 'teams', 'testimonials', 'members','menus'));
     }
     public function about()
     {
