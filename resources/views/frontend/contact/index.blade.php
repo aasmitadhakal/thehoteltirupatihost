@@ -103,8 +103,7 @@
                             <h4>Our Location</h4>
 
                             <p>
-                                Bharatpur-3, Lions Chowk,
-                                Chitwan, Nepal
+                                {{ $settings['site_location'] ?? 'chitwan' }}
                             </p>
 
                         </div>
@@ -126,12 +125,12 @@
                             <h4>Call Us</h4>
 
                             <p>
-                                +977 98XXXXXXXX
+                                {{ $settings['site_phone'] ?? '+123456789' }}
                             </p>
 
-                            <p>
-                                +977 56XXXXXX
-                            </p>
+                            <a href="tel:{{ $settings['site_phone'] ?? '+123456789' }}">
+                                {{ $settings['site_phone'] ?? '+123456789' }}
+                            </a>
 
                         </div>
 
@@ -152,11 +151,11 @@
                             <h4>Email Us</h4>
 
                             <p>
-                                info@hotelTirupati.com
+                                {{ $settings['contact_email'] ?? 'asmita' }}
                             </p>
 
                             <p>
-                                reservation@hotelTirupati.com
+                                {{ $settings['contact_email'] ?? 'asmita' }}
                             </p>
 
                         </div>
