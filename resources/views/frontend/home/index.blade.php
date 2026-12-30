@@ -329,7 +329,7 @@
                             @foreach ($countries as $room)
                                 <div class="swiper-slide">
                     
-                                    <a href="{{route('frontend.roomsingle') }}" class="hotel-room-link">
+                                    <a href="{{route('frontend.roomsingle',$room->slug) }}" class="hotel-room-link">
                     
                                         <div class="hotel-room-card">
                     

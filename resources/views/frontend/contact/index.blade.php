@@ -463,12 +463,8 @@
                     Contact our friendly team and let us help make
                     your visit comfortable and memorable.
                 </p>
-
             </div>
-
-
             <div class="contact-help-buttons">
-
                 <a
                     href="tel:+9779800000000"
                     class="contact-orange-btn"

@@ -9719,7 +9719,7 @@ color: #1e8547;
   transition: .3s;
 }
 
-.room-book-btn {
+/* .room-book-btn {
   background: #b87940;
   color: #fff;
 }
@@ -9727,7 +9727,7 @@ color: #1e8547;
 .room-book-btn:hover {
   background: #352318;
   color: #fff;
-}
+} */
 
 .room-call-btn {
   color: #352318;
