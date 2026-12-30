@@ -11,24 +11,56 @@
 @endsection
 @extends('layouts.frontend.master')
 @section('content')
-<section class="about-banner">
-    @if(!empty($message_page->banner_image))
-        <img src="{{ asset( $message_page->banner_image) }}" alt="{{ $message_page->title ?? 'About Us Background' }}">
-    @else
-        <img src="{{ asset('frontend/assets/image/japan.jpg') }}" alt="Default Background">
-    @endif
-    <div class="banner-content">
-        <div class="banner-content-inner">
-            <h1>{{ $message_page->title ?? 'About Us' }}</h1>
-            <nav aria-label="breadcrumb">
-                <ol class="breadcrumb justify-content-center">
-                    <li class="breadcrumb-item"><a href="{{ route('frontend.home') }}">Home</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">{{ $message_page->title ?? 'About Us' }}</li>
-                </ol>
-            </nav>
+
+<section class="about-page-hero"
+    style="
+        min-height: 330px;
+        display: flex;
+        align-items: center;
+        background:
+            linear-gradient(
+                90deg,
+                rgba(38, 22, 15, .82),
+                rgba(38, 22, 15, .42)
+            ),
+            url('{{ asset('frontend/assets/image/bg.jpg') }}');
+        background-size: cover;
+        background-position: center;
+    ">
+
+    <div class="container">
+
+        <div class="about-hero-content">
+
+            <div class="about-small-title">
+                <span></span>
+                <p>Leadership & Vision</p>
+            </div>
+
+            <h1>
+                A Message from Our
+                <span>Chief Executive Officer</span>
+            </h1>
+
+            <p>
+                At The Hotel Tirupati, our vision is to make every guest
+                feel at home through exceptional hospitality, comfortable
+                accommodation and quality service. Your trust inspires us
+                to grow, improve and create memorable experiences every day.
+            </p>
+
+            <div class="about-breadcrumb">
+                <a href="{{ url('/') }}">Home</a>
+                <i class="ri-arrow-right-line"></i>
+                <span>Message from CEO</span>
+            </div>
+
         </div>
+
     </div>
+
 </section>
+
 {{-- about us section --}}
 <section class="about-us-section py-5">
     <div class="container">

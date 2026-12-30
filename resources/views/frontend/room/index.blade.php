@@ -137,7 +137,7 @@
 
                                 <h3>{{ $room->title }}</h3>
 
-                                <p class="room-short-description">
+                                <p class="room-short-description line-clamp-3">
                                     {{ $room->short_description }}
                                 </p>
 

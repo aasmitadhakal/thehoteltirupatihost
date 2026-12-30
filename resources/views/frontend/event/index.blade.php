@@ -11,24 +11,57 @@
 @endsection
 @extends('layouts.frontend.master')
 @section('content')
-    <section class="about-banner">
-        @if (!empty($event_page->banner_image))
-            <img src="{{ asset($event_page->banner_image) }}" alt="{{ $event_page->title ?? 'About Us Background' }}">
-        @else
-            <img src="{{ asset('frontend/assets/image/japan.jpg') }}" alt="Default Background">
-        @endif
-        <div class="banner-content">
-            <div class="banner-content-inner">
-                <h1>{{ $event_page->title ?? 'About Us' }}</h1>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb justify-content-center">
-                        <li class="breadcrumb-item"><a href="{{ route('frontend.home') }}">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">{{ $event_page->title ?? 'About Us' }}</li>
-                    </ol>
-                </nav>
-            </div>
+  
+<section class="about-page-hero"
+style="
+    min-height: 330px;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(38, 22, 15, .82),
+            rgba(38, 22, 15, .42)
+        ),
+        url('{{ asset('frontend/assets/image/bg.jpg') }}');
+    background-size: cover;
+    background-position: center;
+">
+
+<div class="container">
+
+    <div class="about-hero-content">
+
+        <div class="about-small-title">
+            <span></span>
+            <p>Welcome to The Hotel Tirupati</p>
         </div>
-    </section>
+
+        <h1>
+            More Than a Stay,
+            <span>A Place to Feel at Home</span>
+        </h1>
+
+        <p>
+            From our humble beginnings in 2062 BS to becoming
+            a welcoming destination in Chitwan, The Hotel Tirupati
+            is built on family values, warm hospitality and a passion
+            for serving our guests with comfort, delicious food
+            and memorable experiences.
+        </p>
+
+        <div class="about-breadcrumb">
+            <a href="{{ url('/') }}">Home</a>
+            <i class="ri-arrow-right-line"></i>
+            <span>About Us</span>
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
     <div class="container py-5">
 
         <div class="row g-4">

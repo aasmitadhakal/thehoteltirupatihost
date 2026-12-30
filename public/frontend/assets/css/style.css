@@ -6684,9 +6684,9 @@ color: #1e8547;
       font-size: 28px;
   }
 
-  .room-card-image img {
+  /* .room-card-image img {
       height: 220px;
-  }
+  } */
 
   .rooms-cta-content h2 {
       font-size: 27px;
@@ -6724,7 +6724,7 @@ color: #1e8547;
   }
 
   .room-card-image img {
-      height: 210px;
+      height: 260px;
   }
 
   .room-card-bottom {
